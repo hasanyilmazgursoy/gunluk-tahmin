@@ -1,0 +1,57 @@
+[
+  {
+    "id": "vab-height",
+    "question": "How tall is this building, from the ground to the roof?",
+    "unit": "m",
+    "answer": 160,
+    "shareEmoji": "🏢",
+    "image": {
+      "src": "/images/p01.webp",
+      "width": 1280,
+      "height": 851,
+      "alt": "A huge windowless box-shaped building with a flag painted on its side, seen from a helicopter at dusk, with a low office block and roads in front.",
+      "author": "NASA",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:VAB_exterior_and_LCC.jpg"
+    },
+    "fact": "The Vehicle Assembly Building at Kennedy Space Center was built to stack Saturn V rockets upright. Its four high bay doors are the largest in the world, and on humid days clouds can form under the roof.",
+    "answerSource": { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Vehicle_Assembly_Building" }
+  },
+  {
+    "id": "saturn-v-height",
+    "question": "How tall is this rocket, from its base to the tip of the escape tower?",
+    "unit": "m",
+    "answer": 110.6,
+    "shareEmoji": "🚀",
+    "image": {
+      "src": "/images/p02.webp",
+      "width": 985,
+      "height": 1259,
+      "alt": "A white rocket with black markings stands on a launch pad next to a red steel service tower under a blue sky.",
+      "author": "NASA",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apollo_14_Saturn_V_on_Launch_Pad_39A.jpg"
+    },
+    "fact": "The Saturn V remains the tallest rocket ever flown to orbit and back. Fully fuelled for launch it weighed about 2,900 tonnes, most of it propellant burned in the first two and a half minutes.",
+    "answerSource": { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Saturn_V" }
+  },
+  {
+    "id": "crawler-mass",
+    "question": "How heavy is this tracked vehicle on its own, without the platform it carries?",
+    "unit": "t",
+    "answer": 2721,
+    "tolerance": 0.1,
+    "shareEmoji": "🚜",
+    "image": {
+      "src": "/images/p03.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "A flat grey tracked vehicle carrying a large steel platform moves along a gravel road, with trees and a clear sky behind it.",
+      "author": "NASA/KSC",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NASA_Crawler_Transporter_2_on_the_crawlerway.jpg"
+    },
+    "fact": "NASA's two crawler-transporters carry rockets from the assembly building to the launch pad at about 1.6 km/h. Each of their eight tracks has 57 shoes, and every shoe weighs about a tonne.",
+    "answerSource": { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Crawler-transporter" }
+  }
+]

@@ -1,0 +1,91 @@
+/* Design tokens — "measurement notebook".
+   Paper, ink and tape-measure yellow. Contrast pairs checked for WCAG AA:
+   ink/paper 15.5, ink-2/paper 6.9, ink-3/paper 5.2, rule-strong/paper 3.6 (UI parts).
+   The accent is never used as text colour. */
+
+:root {
+  color-scheme: light dark;
+
+  --desk: #e9e4d6;
+  --paper: #f5f2e9;
+  --paper-sunk: #ece7da;
+  --ink: #1b1a17;
+  --ink-2: #56524a;
+  --ink-3: #6a655a;
+  --rule: #d3ccba;
+  --rule-strong: #857e6e;
+  --accent: #ffcc1a;
+  --on-accent: #1b1a17;
+  --focus: #1b1a17;
+  --error: #8c1c13;
+  --backdrop: rgb(27 26 23 / 0.45);
+
+  /* Bands: lightness ramps far < close < near; hit sits on the blue-green axis
+     that red-green colour blindness preserves. Always paired with words + gauge. */
+  --band-hit: #16806b;
+  --band-near: #dda400;
+  --band-close: #c4561a;
+  --band-far: #8c1c13;
+
+  --font-sans: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --t-display: 500 2.5rem/1 var(--font-mono);
+  --t-title: 600 1.25rem/1.25 var(--font-sans);
+  --t-entry: 500 1.25rem/1.2 var(--font-mono);
+  --t-body: 400 1rem/1.5 var(--font-sans);
+  --t-small: 400 0.875rem/1.45 var(--font-sans);
+  --t-caption: 400 0.75rem/1.4 var(--font-sans);
+  --t-num-sm: 400 0.75rem/1.2 var(--font-mono);
+  --t-label: 600 0.6875rem/1.2 var(--font-sans);
+  --body-weight: 400;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --gutter: 16px;
+  --column: 480px;
+  --radius: 2px;
+  --hairline: 1px solid var(--rule);
+  --strong-rule: 1.5px solid var(--ink);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Media query rather than light-dark(): older iOS WebViews lack the latter. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #0d0c0b;
+    --paper: #141311;
+    --paper-sunk: #1f1d1a;
+    --ink: #ede8db;
+    --ink-2: #b4ad9d;
+    --ink-3: #8f887a;
+    --rule: #34312b;
+    --rule-strong: #767061;
+    --accent: #f2c12e;
+    --on-accent: #141311;
+    --focus: #f2c12e;
+    --error: #f0766a;
+    --backdrop: rgb(0 0 0 / 0.6);
+
+    --band-hit: #3fb8a0;
+    --band-near: #f0c541;
+    --band-close: #e07a36;
+    --band-far: #b8453a;
+
+    /* Light text on dark bleeds; a touch lighter weight compensates. */
+    --body-weight: 380;
+  }
+}
+
+@media (min-width: 400px) {
+  :root {
+    --gutter: 20px;
+  }
+}

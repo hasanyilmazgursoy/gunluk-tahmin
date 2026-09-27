@@ -26,7 +26,7 @@ export interface PuzzleImage {
   author: string
   authorUrl?: string
   license: string
-  licenseUrl: string
+  licenseUrl?: string // absent for public domain
   // Commons file page. Only linked after the game ends: file names often spoil the answer.
   sourceUrl: string
 }
