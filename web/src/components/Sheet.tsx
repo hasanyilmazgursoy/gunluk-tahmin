@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { CloseIcon } from './icons'
+import { useI18n } from '../i18n/context'
 
 interface SheetProps {
   open: boolean
@@ -11,6 +12,7 @@ interface SheetProps {
 
 // Native modal <dialog>: focus trap, Esc to close and focus return come for free.
 export function Sheet({ open, title, onClose, children, footer }: SheetProps) {
+  const { t } = useI18n()
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -27,7 +29,7 @@ export function Sheet({ open, title, onClose, children, footer }: SheetProps) {
         <h2 id={titleId} className="label">
           {title}
         </h2>
-        <button type="button" className="icon-btn" aria-label="Close" onClick={() => ref.current?.close()}>
+        <button type="button" className="icon-btn" aria-label={t.close} onClick={() => ref.current?.close()}>
           <CloseIcon />
         </button>
       </div>

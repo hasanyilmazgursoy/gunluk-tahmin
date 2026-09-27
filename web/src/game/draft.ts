@@ -1,7 +1,10 @@
-// The keypad's in-progress entry. Pure reducer: the preview and validation always
-// come from parseGuess(draftText(draft)), so there is exactly one parser.
+// The keypad's in-progress entry. Pure reducer. The draft is stored in a fixed
+// internal form ("12.5" + "k") and only rendered per locale ("12,5 bin"), so the
+// keypad never meets the "1.200 or 1,200?" ambiguity that typed text has.
 
 import { INPUT } from '../config'
+import type { Locale } from '../core/locale'
+import { NARROW_NBSP, type ParseResult } from './number'
 
 export type Suffix = '' | 'k' | 'mn' | 'bn'
 
@@ -56,8 +59,30 @@ export function draftReducer(state: Draft, action: DraftAction, limits: Limits =
   }
 }
 
-export function draftText(d: Draft): string {
-  return d.mantissa + d.suffix
+const MULTIPLIER: Record<Suffix, number> = { '': 1, k: 1e3, mn: 1e6, bn: 1e9 }
+
+// The draft's numeric value, with the same failure reasons as parseGuess.
+export function draftValue(d: Draft): ParseResult {
+  if (d.mantissa === '') return { ok: false, reason: 'empty' }
+  const base = Number(d.mantissa)
+  if (!Number.isFinite(base)) return { ok: false, reason: 'invalid' }
+  const value = Number((base * MULTIPLIER[d.suffix]).toPrecision(12))
+  if (value <= 0) return { ok: false, reason: 'nonPositive' }
+  if (value > INPUT.maxValue) return { ok: false, reason: 'tooLarge' }
+  return { ok: true, value }
+}
+
+export const SUFFIX_LABEL: Record<Locale, Record<Exclude<Suffix, ''>, string>> = {
+  en: { k: 'k', mn: 'mn', bn: 'bn' },
+  tr: { k: 'bin', mn: 'mn', bn: 'mr' },
+}
+
+// What the entry row shows: "12.5k" in English, "12,5 bin" in Turkish.
+export function draftDisplay(d: Draft, locale: Locale): string {
+  const mantissa = locale === 'tr' ? d.mantissa.replace('.', ',') : d.mantissa
+  if (!d.suffix) return mantissa
+  const label = SUFFIX_LABEL[locale][d.suffix]
+  return locale === 'tr' ? `${mantissa}${NARROW_NBSP}${label}` : `${mantissa}${label}`
 }
 
 const SCALES: ReadonlyArray<[Exclude<Suffix, ''>, number]> = [

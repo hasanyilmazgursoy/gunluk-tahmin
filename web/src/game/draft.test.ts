@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { type Draft, type DraftAction, EMPTY_DRAFT, draftFromValue, draftReducer, draftText } from './draft'
+import {
+  type Draft,
+  type DraftAction,
+  EMPTY_DRAFT,
+  draftDisplay,
+  draftFromValue,
+  draftReducer,
+  draftValue,
+} from './draft'
+import { NARROW_NBSP } from './number'
 
 const run = (actions: DraftAction[], start: Draft = EMPTY_DRAFT) => actions.reduce((s, a) => draftReducer(s, a), start)
 const digits = (s: string): DraftAction[] =>
@@ -27,10 +36,10 @@ describe('draftReducer', () => {
 
   it('removes the suffix before digits on backspace', () => {
     const s = run([...digits('12'), { type: 'suffix', suffix: 'k' }])
-    expect(draftText(s)).toBe('12k')
+    expect(draftDisplay(s, 'en')).toBe('12k')
     const b1 = draftReducer(s, { type: 'back' })
-    expect(draftText(b1)).toBe('12')
-    expect(draftText(draftReducer(b1, { type: 'back' }))).toBe('1')
+    expect(draftDisplay(b1, 'en')).toBe('12')
+    expect(draftDisplay(draftReducer(b1, { type: 'back' }), 'en')).toBe('1')
   })
 
   it('toggles and replaces suffixes, only after a positive number', () => {
@@ -47,6 +56,32 @@ describe('draftReducer', () => {
 
   it('clears everything', () => {
     expect(run([...digits('42'), { type: 'suffix', suffix: 'bn' }, { type: 'clear' }])).toEqual(EMPTY_DRAFT)
+  })
+})
+
+describe('draftValue', () => {
+  it('reads the internal form, never the locale form', () => {
+    expect(draftValue({ mantissa: '1.2', suffix: '' })).toEqual({ ok: true, value: 1.2 })
+    expect(draftValue({ mantissa: '1.200', suffix: '' })).toEqual({ ok: true, value: 1.2 })
+    expect(draftValue({ mantissa: '12.5', suffix: 'k' })).toEqual({ ok: true, value: 12500 })
+    expect(draftValue({ mantissa: '1.1', suffix: 'k' })).toEqual({ ok: true, value: 1100 })
+    expect(draftValue({ mantissa: '3', suffix: 'bn' })).toEqual({ ok: true, value: 3e9 })
+  })
+
+  it('reports empty, zero and huge drafts', () => {
+    expect(draftValue(EMPTY_DRAFT)).toEqual({ ok: false, reason: 'empty' })
+    expect(draftValue({ mantissa: '0.', suffix: '' })).toEqual({ ok: false, reason: 'nonPositive' })
+    expect(draftValue({ mantissa: '5000', suffix: 'bn' })).toEqual({ ok: false, reason: 'tooLarge' })
+  })
+})
+
+describe('draftDisplay', () => {
+  it('renders per locale', () => {
+    const d: Draft = { mantissa: '12.5', suffix: 'k' }
+    expect(draftDisplay(d, 'en')).toBe('12.5k')
+    expect(draftDisplay(d, 'tr')).toBe(`12,5${NARROW_NBSP}bin`)
+    expect(draftDisplay({ mantissa: '2', suffix: 'bn' }, 'tr')).toBe(`2${NARROW_NBSP}mr`)
+    expect(draftDisplay({ mantissa: '40', suffix: '' }, 'tr')).toBe('40')
   })
 })
 

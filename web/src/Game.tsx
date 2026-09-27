@@ -11,23 +11,25 @@ import { Keypad } from './components/Keypad'
 import { PuzzleCard } from './components/PuzzleCard'
 import { Ruler } from './components/Ruler'
 import { ShareIcon } from './components/icons'
-import { issueNumber, puzzleDateLabel, rowIndex, rulesLine, spokenGuess, spokenRange, spokenValue } from './game/copy'
-import { type Draft, type DraftAction, EMPTY_DRAFT, draftFromValue, draftReducer, draftText } from './game/draft'
+import { issueNumber, rowIndex } from './game/copy'
+import {
+  type Draft,
+  type DraftAction,
+  EMPTY_DRAFT,
+  draftDisplay,
+  draftFromValue,
+  draftReducer,
+  draftValue,
+} from './game/draft'
 import { evaluateGame, feasibleInterval, toleranceOf } from './game/feedback'
-import { type ParseFailure, formatWithUnit, parseGuess } from './game/number'
+import { type ParseResult, formatWithUnit, parseGuess } from './game/number'
+import { localizedText } from './game/puzzles'
 import type { RulerInput } from './game/ruler'
 import { gameShareText } from './game/shareText'
 import type { GameRecord, Puzzle } from './game/types'
-import { UNITS } from './game/units'
 import { useReducedMotion } from './hooks/useMediaQuery'
 import type { ResolvedInputMode } from './hooks/useInputMode'
-
-const PARSE_MESSAGE: Record<ParseFailure, string> = {
-  empty: 'enter a number',
-  invalid: 'not a number',
-  nonPositive: 'enter a number above 0',
-  tooLarge: 'too large',
-}
+import { useI18n } from './i18n/context'
 
 const reduceDraft = (state: Draft, action: DraftAction) => draftReducer(state, action)
 
@@ -44,8 +46,9 @@ interface GameProps {
 }
 
 export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenStats, onShare, onNextPuzzleDue }: GameProps) {
+  const { locale, t } = useI18n()
   const tolerance = toleranceOf(puzzle)
-  const unitSymbol = UNITS[puzzle.unit].symbol
+  const text = localizedText(puzzle, locale)
   const guesses = useMemo(() => record?.guesses ?? [], [record])
   const { results, status } = useMemo(
     () => evaluateGame(guesses, puzzle.answer, tolerance),
@@ -66,21 +69,22 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
   const previewId = useId()
   const reducedMotion = useReducedMotion()
 
-  const entry = inputMode === 'keypad' ? draftText(draft) : nativeText
-  const parsed = entry.trim() ? parseGuess(entry, puzzle.unit) : null
+  // The keypad draft has a fixed internal form; typed text is read in the player's language.
+  const readEntry = (): ParseResult =>
+    inputMode === 'keypad' ? draftValue(draft) : parseGuess(nativeText, puzzle.unit, locale)
+  const hasEntry = inputMode === 'keypad' ? draft.mantissa !== '' : nativeText.trim() !== ''
+  const parsed = hasEntry ? readEntry() : null
   const duplicate = parsed?.ok === true && guesses.includes(parsed.value)
   const canSubmit = parsed?.ok === true && !duplicate && !done
   const preview =
     error ??
     (parsed === null
-      ? unitSymbol
-        ? `guess in ${unitSymbol}`
-        : 'guess a number'
+      ? t.hint(puzzle.unit)
       : parsed.ok
         ? duplicate
-          ? 'already guessed'
-          : `= ${formatWithUnit(parsed.value, puzzle.unit)}`
-        : PARSE_MESSAGE[parsed.reason])
+          ? t.alreadyGuessed
+          : `= ${formatWithUnit(parsed.value, puzzle.unit, locale)}`
+        : t.parseError[parsed.reason])
 
   const reject = (message: string) => {
     setError(message)
@@ -91,9 +95,9 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
 
   const submit = () => {
     if (done) return
-    const result = entry.trim() ? parseGuess(entry, puzzle.unit) : ({ ok: false, reason: 'empty' } as const)
-    if (!result.ok) return reject(PARSE_MESSAGE[result.reason])
-    if (guesses.includes(result.value)) return reject('already guessed')
+    const result: ParseResult = hasEntry ? readEntry() : { ok: false, reason: 'empty' }
+    if (!result.ok) return reject(t.parseError[result.reason])
+    if (guesses.includes(result.value)) return reject(t.alreadyGuessed)
 
     const next = [...guesses, result.value]
     const evaluation = evaluateGame(next, puzzle.answer, tolerance)
@@ -110,13 +114,13 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
 
     const last = evaluation.results[evaluation.results.length - 1]
     haptic(last.feedback.band === 'hit' ? 'success' : 'warning')
-    const spokenAnswer = `The answer is ${spokenValue(puzzle.answer, puzzle.unit)}.`
+    const spokenLast = t.spokenGuess(last, next.length - 1, puzzle.unit, MAX_GUESSES)
     setAnnouncement(
       evaluation.status === 'won'
-        ? `Solved in ${next.length} of ${MAX_GUESSES}. ${spokenAnswer}`
+        ? t.spokenSolved(next.length, puzzle.answer, puzzle.unit)
         : evaluation.status === 'lost'
-          ? `${spokenGuess(last, next.length - 1, puzzle.unit, MAX_GUESSES)} Not this time. ${spokenAnswer}`
-          : `${spokenGuess(last, next.length - 1, puzzle.unit, MAX_GUESSES)} ${spokenRange(feasibleInterval(evaluation.results, tolerance), puzzle.unit)}`,
+          ? `${spokenLast} ${t.spokenLost(puzzle.answer, puzzle.unit)}`
+          : `${spokenLast} ${t.spokenRange(feasibleInterval(evaluation.results, tolerance), puzzle.unit)}`,
     )
     setError(null)
     setFreshIndex(next.length - 1)
@@ -148,13 +152,21 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
     if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
     if (document.querySelector('dialog[open]')) return
     const k = e.key
+    // The language's decimal key starts decimals; its grouping key is ignored, so
+    // "1.200" typed by a Turkish player stays twelve hundred.
+    const groupingKey = t.decimalKey === ',' ? '.' : ','
     if (/^\d$/.test(k)) key({ type: 'digit', digit: k })
-    else if (k === '.' || k === ',') key({ type: 'dot' })
+    else if (k === t.decimalKey) key({ type: 'dot' })
+    else if (k === groupingKey) {
+      e.preventDefault()
+      return
+    }
     else if (k === 'Backspace') key({ type: 'back' })
     else if (k === 'Delete' || k === 'Escape') key({ type: 'clear' })
     else if (k === 'k' || k === 'K') key({ type: 'suffix', suffix: 'k' })
     else if (k === 'm' || k === 'M') key({ type: 'suffix', suffix: 'mn' })
-    else if (k === 'b' || k === 'B') key({ type: 'suffix', suffix: 'bn' })
+    // "b" is "bin" (thousand) in Turkish and "billion" in English.
+    else if (k === 'b' || k === 'B') key({ type: 'suffix', suffix: locale === 'tr' ? 'k' : 'bn' })
     else if (k === 'Enter') {
       // A focused button or link keeps its own Enter (e.g. the stats button).
       if (target?.closest('button, a')) return
@@ -168,10 +180,10 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
     const target = e.target as HTMLElement | null
     if (target?.closest('input, textarea')) return
     const text = e.clipboardData?.getData('text') ?? ''
-    const result = parseGuess(text, puzzle.unit)
-    if (!result.ok) return reject(PARSE_MESSAGE[result.reason])
+    const result = parseGuess(text, puzzle.unit, locale)
+    if (!result.ok) return reject(t.parseError[result.reason])
     const next = draftFromValue(result.value)
-    if (!next) return reject('too long to paste')
+    if (!next) return reject(t.tooLongToPaste)
     e.preventDefault()
     key({ type: 'set', draft: next })
   })
@@ -213,8 +225,8 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
   const activeRow = done ? undefined : inputMode === 'keypad' ? (
     <li key={`active-${nudges}`} ref={activeRowRef} className={nudges ? 'guess guess--active guess--invalid' : 'guess guess--active'}>
       <span className="guess__idx">{rowIndex(activeIndex)}</span>
-      <output className="guess__entry" aria-label="Current guess" aria-describedby={previewId}>
-        {entry ? entry : <span className="guess__placeholder" aria-hidden="true" />}
+      <output className="guess__entry" aria-label={t.currentGuess} aria-describedby={previewId}>
+        {draft.mantissa ? draftDisplay(draft, locale) : <span className="guess__placeholder" aria-hidden="true" />}
         <span className="caret" aria-hidden="true" />
       </output>
       <span id={previewId} className="guess__preview" data-error={error ? '' : undefined}>
@@ -234,9 +246,9 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
         enterKeyHint="done"
         maxLength={24}
         autoFocus
-        aria-label={`Guess ${activeIndex + 1} of ${MAX_GUESSES}`}
+        aria-label={t.guessAria(activeIndex + 1, MAX_GUESSES)}
         aria-describedby={previewId}
-        placeholder="Type a number"
+        placeholder={t.placeholder}
         value={nativeText}
         onChange={(e) => {
           setError(null)
@@ -260,7 +272,7 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
       <main className="main px">
         {notices}
         <p className="meta">
-          {puzzleDateLabel(n)} · {rulesLine(tolerance)}
+          {t.date(n)} · {t.rules(MAX_GUESSES, tolerance)}
         </p>
         <div className="tick-rule" />
         <PuzzleCard puzzle={puzzle} n={n} revealed={done} />
@@ -268,7 +280,7 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
         {done && (
           <section className="verdict" aria-labelledby={`${previewId}-verdict`}>
             <h2 id={`${previewId}-verdict`} ref={verdictRef} tabIndex={-1} className="verdict__title">
-              {status === 'won' ? `Solved in ${results.length}` : 'Not this time'}
+              {status === 'won' ? t.solvedIn(results.length) : t.notThisTime}
             </h2>
             <p className="verdict__meta">
               N{'º'} {issueNumber(n)} · {status === 'won' ? results.length : 'X'}/{MAX_GUESSES}
@@ -288,20 +300,21 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
         />
 
         {done && (
-          <section className="note" aria-label="Note">
-            <span className="label">Note</span>
-            {puzzle.fact.split('\n').map((para, i) => (
+          <section className="note" aria-label={t.note}>
+            <span className="label">{t.note}</span>
+            {text.fact.split('\n').map((para, i) => (
               <p key={i}>{para}</p>
             ))}
             <p className="sources">
-              Source: <ExternalLink href={puzzle.answerSource.url}>{puzzle.answerSource.label}</ExternalLink>
-              {' · '}Photo: {puzzle.image.author},{' '}
+              {t.source}: <ExternalLink href={puzzle.answerSource.url}>{puzzle.answerSource.label}</ExternalLink>
+              {' · '}
+              {t.photo}: {puzzle.image.author},{' '}
               {puzzle.image.licenseUrl ? (
                 <ExternalLink href={puzzle.image.licenseUrl}>{puzzle.image.license}</ExternalLink>
               ) : (
                 puzzle.image.license
               )}{' '}
-              (<ExternalLink href={puzzle.image.sourceUrl}>Commons</ExternalLink>, resized)
+              (<ExternalLink href={puzzle.image.sourceUrl}>Commons</ExternalLink>, {t.resized})
             </p>
           </section>
         )}
@@ -315,14 +328,14 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
         <div className="sharebar px">
           <button type="button" className="btn-primary" onClick={share}>
             <ShareIcon />
-            Share result
+            {t.share}
           </button>
           <div className="sharebar__meta">
             <span>
-              Next puzzle in <Countdown getMsLeft={() => msUntilNextLocalMidnight(now())} onElapsed={onNextPuzzleDue} />
+              {t.nextPuzzleIn} <Countdown getMsLeft={() => msUntilNextLocalMidnight(now())} onElapsed={onNextPuzzleDue} />
             </span>
             <button type="button" className="link-btn" onClick={onOpenStats}>
-              Statistics
+              {t.statistics}
             </button>
           </div>
         </div>

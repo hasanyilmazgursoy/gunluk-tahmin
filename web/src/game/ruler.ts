@@ -1,11 +1,11 @@
 // Geometry for the logarithmic ruler: which range to show, where ticks go and
-// what the readout says. Pure functions; rendering lives in components/Ruler.
+// what the readout says (as data; wording lives in copy.ts). Pure functions;
+// rendering lives in components/Ruler.
 
 import { RULER } from '../config'
 import { feasibleInterval, type Interval } from './feedback'
-import { formatNumber, formatWithUnit } from './number'
+import { formatTick } from './number'
 import type { GuessResult } from './types'
-import type { UnitCode } from './units'
 
 // While playing, the ruler never sees the answer: the type has no field for it.
 export type RulerInput =
@@ -113,15 +113,6 @@ function candidateSets(vmin: number, vmax: number): number[][] {
   return sets
 }
 
-function minGapPx(vals: readonly number[], domain: Domain, width: number): number {
-  if (vals.length < 2) return Infinity
-  let gap = Infinity
-  for (let i = 1; i < vals.length; i++) {
-    gap = Math.min(gap, positionOf(vals[i], domain, width) - positionOf(vals[i - 1], domain, width))
-  }
-  return gap
-}
-
 const isSuperset = (sup: readonly number[], sub: readonly number[]) => {
   const s = new Set(sup)
   return sub.every((v) => s.has(v))
@@ -133,30 +124,46 @@ export interface Ticks {
   minors: number[]
 }
 
-// Finest set (most values) that keeps the given pixel gap, optionally containing `within`.
+// Finest set (most values) whose neighbours are at least `gap(a, b)` px apart,
+// optionally containing `within`.
 function pick(
   sets: number[][],
   domain: Domain,
   width: number,
-  minPx: number,
+  gap: (a: number, b: number) => number,
   minCount: number,
   within: readonly number[],
 ): number[] | null {
   let best: number[] | null = null
   for (const vals of sets) {
     if (vals.length < minCount) continue
-    if (minGapPx(vals, domain, width) < minPx) continue
     if (!isSuperset(vals, within)) continue
-    if (!best || vals.length >= best.length) best = vals
+    let fits = true
+    for (let i = 1; i < vals.length && fits; i++) {
+      const px = positionOf(vals[i], domain, width) - positionOf(vals[i - 1], domain, width)
+      fits = px >= gap(vals[i - 1], vals[i])
+    }
+    if (fits && (!best || vals.length >= best.length)) best = vals
   }
   return best
 }
 
-export function generateTicks(domain: Domain, width: number, cfg: RulerConfig = RULER): Ticks {
+// Approximate advance of an 11px monospace digit, for sizing tick labels.
+const LABEL_CHAR_PX = 6.7
+
+// `format` renders labels, so longer ones ("250 bin") get more room than "250k".
+export function generateTicks(
+  domain: Domain,
+  width: number,
+  format: (v: number) => string = formatTick,
+  cfg: RulerConfig = RULER,
+): Ticks {
   const sets = candidateSets(10 ** domain.x0, 10 ** domain.x1)
-  const labels = pick(sets, domain, width, cfg.labelMinPx, 2, []) ?? []
-  const mids = pick(sets, domain, width, cfg.midMinPx, 1, labels) ?? labels
-  const minors = pick(sets, domain, width, cfg.minorMinPx, 1, mids) ?? mids
+  const labelGap = (a: number, b: number) =>
+    Math.max(cfg.labelMinPx, ((format(a).length + format(b).length) / 2) * LABEL_CHAR_PX + 10)
+  const labels = pick(sets, domain, width, labelGap, 2, []) ?? []
+  const mids = pick(sets, domain, width, () => cfg.midMinPx, 1, labels) ?? labels
+  const minors = pick(sets, domain, width, () => cfg.minorMinPx, 1, mids) ?? mids
   return { labels, mids, minors }
 }
 
@@ -166,20 +173,25 @@ function roundSig(v: number, digits: number, mode: 'floor' | 'ceil'): number {
   return clean(q * p)
 }
 
+export type Readout =
+  | { kind: 'any' }
+  | { kind: 'over'; value: number }
+  | { kind: 'under'; value: number }
+  | { kind: 'range'; lo: number; hi: number }
+  | { kind: 'answer'; value: number }
+
 // Rounded outward so the printed range always contains the real one.
-export function rangeReadout(range: Interval, unit: UnitCode): string {
+export function rangeReadout(range: Interval): Readout {
   const hasLo = range.lo > 0
   const hasHi = Number.isFinite(range.hi)
-  if (!hasLo && !hasHi) return 'any value'
-  if (!hasHi) return `over ${formatWithUnit(roundSig(range.lo, 2, 'floor'), unit)}`
-  if (!hasLo) return `under ${formatWithUnit(roundSig(range.hi, 2, 'ceil'), unit)}`
+  if (!hasLo && !hasHi) return { kind: 'any' }
+  if (!hasHi) return { kind: 'over', value: roundSig(range.lo, 2, 'floor') }
+  if (!hasLo) return { kind: 'under', value: roundSig(range.hi, 2, 'ceil') }
   const digits = range.hi / range.lo < 1.3 ? 3 : 2
-  const lo = roundSig(range.lo, digits, 'floor')
-  const hi = roundSig(range.hi, digits, 'ceil')
-  return `${formatNumber(lo)}–${formatWithUnit(hi, unit)}`
+  return { kind: 'range', lo: roundSig(range.lo, digits, 'floor'), hi: roundSig(range.hi, digits, 'ceil') }
 }
 
-export function rulerReadout(model: RulerModel, unit: UnitCode): string {
-  if (model.answer !== null) return `answer ${formatWithUnit(model.answer, unit)}`
-  return rangeReadout(model.tape, unit)
+export function rulerReadout(model: RulerModel): Readout {
+  if (model.answer !== null) return { kind: 'answer', value: model.answer }
+  return rangeReadout(model.tape)
 }

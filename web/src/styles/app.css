@@ -927,6 +927,27 @@ a {
   color: var(--on-accent);
 }
 
+.lang-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.lang-switch button {
+  height: 40px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font: 500 0.875rem/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .sheet__foot {
   padding: var(--s3) var(--s4);
   border-top: var(--hairline);

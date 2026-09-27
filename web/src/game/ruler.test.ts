@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { RULER } from '../config'
 import { getFeedback } from './feedback'
+import { formatTick } from './number'
 import { domainFor, generateTicks, positionOf, rangeReadout, rulerModel, rulerReadout } from './ruler'
 import type { GuessResult } from './types'
 
@@ -13,7 +14,7 @@ describe('rulerModel', () => {
     const m = rulerModel({ phase: 'playing', results: [], tolerance: T })
     expect(m.domain).toBeNull()
     expect(m.tape).toEqual({ lo: 0, hi: Infinity })
-    expect(rulerReadout(m, 'm')).toBe('any value')
+    expect(rulerReadout(m)).toEqual({ kind: 'any' })
   })
 
   it('contains the feasible range and the last guess while playing', () => {
@@ -41,7 +42,7 @@ describe('rulerModel', () => {
     expect(m.answer).toBe(227)
     expect(m.tape.lo).toBeCloseTo(215.65)
     expect(m.tape.hi).toBeCloseTo(238.35)
-    expect(rulerReadout(m, 'm')).toBe('answer 227 m')
+    expect(rulerReadout(m)).toEqual({ kind: 'answer', value: 227 })
   })
 })
 
@@ -90,12 +91,28 @@ describe('generateTicks', () => {
   })
 })
 
+describe('generateTicks with long labels', () => {
+  it('spaces Turkish labels ("20 bin") far enough apart', () => {
+    const d = domainFor({ lo: 15000, hi: 30000 }, 20000)!
+    const tr = (v: number) => formatTick(v, 'tr')
+    for (const width of [288, 343]) {
+      const { labels } = generateTicks(d, width, tr)
+      expect(labels.length).toBeGreaterThanOrEqual(2)
+      for (let i = 1; i < labels.length; i++) {
+        const gap = positionOf(labels[i], d, width) - positionOf(labels[i - 1], d, width)
+        expect(gap).toBeGreaterThanOrEqual(((tr(labels[i]).length + tr(labels[i - 1]).length) / 2) * 6.7)
+      }
+    }
+  })
+})
+
 describe('rangeReadout', () => {
   it('rounds outward so the printed range contains the real one', () => {
-    expect(rangeReadout({ lo: 181.6, hi: 240 }, 'm')).toBe('180–240 m')
-    expect(rangeReadout({ lo: 215.65, hi: 238.35 }, 'm')).toBe('215–239 m')
-    expect(rangeReadout({ lo: 200, hi: Infinity }, 'm')).toBe('over 200 m')
-    expect(rangeReadout({ lo: 0, hi: 43.7 }, 'kg')).toBe('under 44 kg')
-    expect(rangeReadout({ lo: 1_234_000, hi: 2_960_000 }, 'count')).toBe('1,200,000–3,000,000')
+    expect(rangeReadout({ lo: 181.6, hi: 240 })).toEqual({ kind: 'range', lo: 180, hi: 240 })
+    expect(rangeReadout({ lo: 215.65, hi: 238.35 })).toEqual({ kind: 'range', lo: 215, hi: 239 })
+    expect(rangeReadout({ lo: 200, hi: Infinity })).toEqual({ kind: 'over', value: 200 })
+    expect(rangeReadout({ lo: 0, hi: 43.7 })).toEqual({ kind: 'under', value: 44 })
+    expect(rangeReadout({ lo: 1_234_000, hi: 2_960_000 })).toEqual({ kind: 'range', lo: 1_200_000, hi: 3_000_000 })
+    expect(rangeReadout({ lo: 0, hi: Infinity })).toEqual({ kind: 'any' })
   })
 })

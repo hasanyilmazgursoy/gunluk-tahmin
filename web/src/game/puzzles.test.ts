@@ -22,6 +22,10 @@ describe('bundled puzzles', () => {
         expect(validatePuzzle(p)).toEqual([])
       })
 
+      it('has a Turkish translation', () => {
+        expect(p.tr).toBeDefined()
+      })
+
       it('has a light, metadata-free image of the declared size', () => {
         const path = PUBLIC_DIR + p.image.src
         const bytes = readFileSync(path)
@@ -65,6 +69,9 @@ describe('validatePuzzle', () => {
     expect(validatePuzzle(variant({}, { src: '/images/burj-khalifa-828m.webp' }))).not.toEqual([])
     expect(validatePuzzle(variant({ tolerance: 0.2 }))).not.toEqual([])
     expect(validatePuzzle(variant({ answer: -1 }))).not.toEqual([])
+    const tr = base.tr ?? { question: 'Soru?', alt: 'Sahne', fact: 'Bilgi.' }
+    expect(validatePuzzle(variant({ tr: { ...tr, question: `${base.answer} m mi?` } }))).not.toEqual([])
+    expect(validatePuzzle(variant({ tr: { ...tr, fact: ' ' } }))).not.toEqual([])
   })
 })
 

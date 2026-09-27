@@ -6,7 +6,7 @@ import { GuessList } from '../components/GuessList'
 import { Header } from '../components/Header'
 import { Notice } from '../components/Notice'
 import { Ruler } from '../components/Ruler'
-import { BAND_LABEL } from '../game/copy'
+import { copyFor } from '../game/copy'
 import { evaluateGame } from '../game/feedback'
 import type { Band } from '../game/types'
 
@@ -78,7 +78,7 @@ export default function Specimen() {
         {(['hit', 'near', 'close', 'far'] as Band[]).map((b) => (
           <div key={b} style={{ display: 'flex', gap: 8, alignItems: 'center', height: 28 }}>
             <Gauge band={b} />
-            <span style={{ font: 'var(--t-small)', color: 'var(--ink-2)' }}>{BAND_LABEL[b]}</span>
+            <span style={{ font: 'var(--t-small)', color: 'var(--ink-2)' }}>{copyFor('en').band[b]}</span>
           </div>
         ))}
 

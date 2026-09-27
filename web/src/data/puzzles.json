@@ -19,6 +19,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Leshan_Giant_Buddha"
+    },
+    "tr": {
+      "question": "Bu oturan taş heykel, ayaklarından başının tepesine kadar ne kadar yüksek?",
+      "alt": "Kumtaşı bir yamaca oyulmuş dev bir oturan figür; ayaklarının dibindeki yürüme yolunda sıra sıra turistler.",
+      "fact": "Leshan Dev Buda, Çin'in Siçuan eyaletinde üç nehrin buluştuğu bir yamaca 713 ile 803 yılları arasında oyuldu. Dünyanın en büyük ve en yüksek taş Buda heykeli."
     }
   },
   {
@@ -41,6 +46,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Antonov_An-225_Mriya"
+    },
+    "tr": {
+      "question": "Bu uçak, bir kanat ucundan diğerine ne kadar geniş?",
+      "alt": "Kollarını kaldırarak işaret veren turuncu yelekli bir yer görevlisinin arkasında taksi yapan, altı motorlu dev bir kargo uçağı.",
+      "fact": "Antonov An-225 Mriya, 640 tonla kalkış yapabilen, bugüne kadar üretilmiş en ağır uçaktı ve türünün uçan tek örneğiydi. Şubat 2022'de Kiev yakınlarındaki Hostomel Havalimanı'nda yok edildi."
     }
   },
   {
@@ -64,6 +74,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+    },
+    "tr": {
+      "question": "Bu ordunun üç çukurunda yaklaşık kaç kil asker gömülü?",
+      "alt": "Devasa bir salonda sıra sıra gerçek boyutlu kil askerle dolu uzun toprak hendekler; kenardaki yürüme yolundan izleyen ziyaretçiler.",
+      "fact": "Heykeller MÖ 210 civarında Çin'in ilk imparatoru Qin Shi Huang ile birlikte gömüldü ve 1974'te kuyu kazan çiftçiler tarafından bulundu. Çukurlarda ayrıca tahminen 520 atlı 130 savaş arabası var."
     }
   },
   {
@@ -86,6 +101,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Skógafoss"
+    },
+    "tr": {
+      "question": "Bu şelale, üst kenarından aşağıdaki nehre kadar ne kadar yüksek?",
+      "alt": "Yeşil bir yamaçtan dökülen geniş bir şelale; önündeki çakıllı nehir yatağında duran onlarca ziyaretçi.",
+      "fact": "İzlanda'nın güneyindeki Skógafoss 25 metre genişliğinde ve o kadar çok su zerreciği saçıyor ki güneşli günlerde sık sık gökkuşağı oluşuyor. Yamaç bir zamanlar kıyı şeridiydi; deniz o günden beri yaklaşık 5 km geri çekildi."
     }
   },
   {
@@ -108,6 +128,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Sue_(dinosaur)"
+    },
+    "tr": {
+      "question": "Bu iskelet, burnunun ucundan kuyruğunun sonuna kadar ne kadar uzun?",
+      "alt": "Sütunlu, görkemli bir müze salonunda sergilenen dev bir dinozor iskeleti; korkuluğun arkasından geçen ziyaretçiler.",
+      "fact": "Sue, bugüne kadar bulunmuş en büyük ve en eksiksiz Tyrannosaurus rex iskeletlerinden biri; 1990'da Güney Dakota'da keşfedildi. Uzunluğu için verilen tahminler 12,3 ile 12,8 metre arasında."
     }
   },
   {
@@ -129,6 +154,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Liberty_Bell"
+    },
+    "tr": {
+      "question": "Bu çan ne kadar ağır?",
+      "alt": "Cam bir salonda ahşap bir boyunduruğa asılı, çatlak, büyük bir bronz çan; alçak bir bariyerin arkasında çevresini saran ziyaretçiler.",
+      "fact": "Özgürlük Çanı 1752'de Londra'da döküldü ve Philadelphia'da ilk çalındığında çatladı. Bugün görülen meşhur geniş çatlak 19. yüzyılın başlarında oluştu."
     }
   },
   {
@@ -151,6 +181,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Trevi_Fountain"
+    },
+    "tr": {
+      "question": "Bu çeşme, havuzdan cephesinin tepesine kadar ne kadar yüksek?",
+      "alt": "Roma'daki Trevi Çeşmesi: kayalık bir çağlayanın üzerinde heykelli bir saray cephesi ve ziyaretçilerle dolu turkuaz bir havuz.",
+      "fact": "1762'de tamamlanan Trevi Çeşmesi dünyanın en büyük Barok çeşmesi. İçine her gün tahminen 3.000 € bozuk para atılıyor ve bu para hayır işlerine veriliyor."
     }
   },
   {
@@ -173,6 +208,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza"
+    },
+    "tr": {
+      "question": "Dört merdiveni sayarak ve tepedeki platformu bir basamak kabul ederek, bu piramidin toplam kaç basamağı var?",
+      "alt": "Tepesinde küçük bir tapınak ve yanlarında merdivenler olan basamaklı bir taş piramit; önündeki çimenlikte gruplar hâlinde ziyaretçiler.",
+      "fact": "Chichén Itzá'daki Kukulkan Tapınağı, Mayalar tarafından 8. ile 12. yüzyıllar arasında inşa edildi. Her yüzünde yaklaşık 91 basamak var; tepe platformuyla birlikte toplam, yıldaki gün sayısına denk geliyor."
     }
   },
   {
@@ -195,6 +235,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Queen_Mary_2"
+    },
+    "tr": {
+      "question": "Bu gemi baştan kıça ne kadar uzun?",
+      "alt": "Kırmızı bacalı, siyah-beyaz bir yolcu gemisi liman vinçleri arasında kuru havuzda duruyor; nehrin karşısındaki gezinti yolunda insanlar.",
+      "fact": "Queen Mary 2, 2004'te hizmete girdiğinde bugüne kadar yapılmış en uzun yolcu gemisiydi. Hâlâ Southampton ile New York arasında düzenli olarak Atlantik'i geçiyor."
     }
   },
   {
@@ -217,6 +262,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/The_Kelpies"
+    },
+    "tr": {
+      "question": "Bu at başlarının her biri ne kadar yüksek?",
+      "alt": "Kanal kenarındaki bir parkın üzerinde yükselen iki dev çelik at başı heykeli; dibinde yürüyen insanlar.",
+      "fact": "İskoçya'da Falkirk yakınlarındaki Kelpies 2013'te tamamlandı ve her biri yaklaşık 300 ton ağırlığında. Adlarını İskoç folklorundaki, kılık değiştiren su perilerinden alıyorlar."
     }
   },
   {
@@ -239,6 +289,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Crawler-transporter"
+    },
+    "tr": {
+      "question": "Bu paletli araç, taşıdığı platform olmadan tek başına ne kadar ağır?",
+      "alt": "Çakıllı bir yolda büyük bir çelik platform taşıyan yassı, gri, paletli bir araç; paletlerinin yanında yürüyen bir kişi.",
+      "fact": "NASA'nın iki paletli taşıyıcısı roketleri montaj binasından fırlatma rampasına saatte yaklaşık 1,6 km hızla taşır. Sekiz paletinin her birinde 57 pabuç var ve her pabuç yaklaşık bir ton."
     }
   },
   {
@@ -261,6 +316,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Taj_Mahal"
+    },
+    "tr": {
+      "question": "Bu yapı, yerden ana kubbesinin tepesine kadar ne kadar yüksek?",
+      "alt": "Tac Mahal: büyük bir kubbesi ve dört minaresi olan beyaz mermer bir türbe; önünde servi ağaçları ve ziyaretçilerle çevrili uzun bir havuz.",
+      "fact": "Tac Mahal, 1631'de Babür imparatoru Şah Cihan tarafından eşi Mümtaz Mahal için türbe olarak yaptırıldı. Yapıda yaklaşık 20.000 zanaatkâr çalıştı."
     }
   },
   {
@@ -283,6 +343,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Ever_Given"
+    },
+    "tr": {
+      "question": "Bu gemi kaç adet standart 20 feetlik konteyner taşıyabilir?",
+      "alt": "Rengârenk konteynerlerle tepeleme yüklü dev bir konteyner gemisi, liman vinçlerinin önünden geçiyor.",
+      "fact": "Ever Given, yaklaşık 400 metre uzunluğuyla dünyanın en büyük konteyner gemilerinden biri. Mart 2021'de Süveyş Kanalı'nda karaya oturdu ve kanalı altı gün boyunca kapattı."
     }
   },
   {
@@ -305,6 +370,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Mount_Rushmore"
+    },
+    "tr": {
+      "question": "Başkanların her birinin yüzü, çenesinden başının tepesine kadar ne kadar yüksek?",
+      "alt": "Rushmore Dağı: kırık kayalar ve çam ağaçlarıyla kaplı bir yamacın üzerinde, granit bir kayaya oyulmuş dört başkan yüzü.",
+      "fact": "Yaklaşık 400 işçi Rushmore Dağı'nı 1927 ile 1941 arasında oydu ve bu sırada yaklaşık 410.000 ton kayayı patlatarak kaldırdı. Oymanın büyük kısmı dinamitle yapıldı."
     }
   },
   {
@@ -327,6 +397,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Millau_Viaduct"
+    },
+    "tr": {
+      "question": "Bu köprü en yüksek noktasında, yerden en uzun direğinin tepesine kadar ne kadar yüksek?",
+      "alt": "Yedi beyaz direği olan uzun bir eğik askılı köprü, kırmızı kiremitli çatıları olan bir köyün çok yukarısından geniş, yeşil bir vadiyi geçiyor.",
+      "fact": "Güney Fransa'daki Millau Viyadüğü 2004'te açıldı ve bir otoyolu Tarn vadisi üzerinden 2,46 km boyunca taşıyor. Yirmi yıl boyunca dünyanın en yüksek köprüsüydü."
     }
   },
   {
@@ -349,6 +424,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Colosseum"
+    },
+    "tr": {
+      "question": "Bu amfitiyatronun dış duvarı en yüksek noktasında ne kadar yüksek?",
+      "alt": "Dramatik bir gökyüzü altında Roma'daki Kolezyum; üst üste dizili kemerlerden oluşan yıkık dış duvarı turist kalabalığının üzerinde yükseliyor.",
+      "fact": "MS 80'de tamamlanan Kolezyum'un tahminen 50.000 ile 80.000 arasında seyirci alabildiği düşünülüyor. Şimdiye kadar inşa edilmiş en büyük antik amfitiyatro."
     }
   },
   {
@@ -371,6 +451,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Tsar_Bell"
+    },
+    "tr": {
+      "question": "Kırılan parçası sayılmadan bu çan ne kadar ağır?",
+      "alt": "Taş bir kaide üzerinde dev bir bronz çan ve yanında duran kocaman kırık bir parça; dibinde iki kişi duruyor.",
+      "fact": "Moskova Kremlini'ndeki Çar Çanı dünyanın en büyük çanı. Hiç çalınmadan 1737'deki bir yangında çatladı ve yaklaşık 11,5 tonluk bir parçası koptu."
     }
   },
   {
@@ -393,6 +478,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Hallgrímskirkja"
+    },
+    "tr": {
+      "question": "Bu kilise, yerden kulesinin tepesine kadar ne kadar yüksek?",
+      "alt": "Önü org borularını andıran basamaklı, uzun bir beton kilise ve önünde kaide üzerinde bir heykel; gri bir günde meydandan geçen insanlar.",
+      "fact": "Reykjavik'teki Hallgrímskirkja'nın yapımı 1945'ten 1986'ya kadar 41 yıl sürdü. Basamaklı biçimi, lav soğurken oluşan bazalt sütunlardan esinlendi."
     }
   },
   {
@@ -414,6 +504,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Vehicle_Assembly_Building"
+    },
+    "tr": {
+      "question": "Bu bina, yerden çatısına kadar ne kadar yüksek?",
+      "alt": "Yanına bayrak boyanmış, penceresiz, kutu biçiminde dev bir bina; akşamüstü helikopterden çekilmiş, önünde otoparklar ve yollar.",
+      "fact": "Kennedy Uzay Merkezi'ndeki Araç Montaj Binası, Saturn V roketlerini dik olarak birleştirmek için yapıldı. Dört yüksek hangar kapısı dünyanın en büyük kapıları ve nemli günlerde tavanın altında bulut oluşabiliyor."
     }
   },
   {
@@ -436,6 +531,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Arc_de_Triomphe"
+    },
+    "tr": {
+      "question": "Bu zafer takı ne kadar yüksek?",
+      "alt": "Mavi gökyüzü önünde Paris'teki Zafer Takı; çevresinde dönen arabalar.",
+      "fact": "Napolyon takı 1806'da ordularını onurlandırmak için yaptırdı, ama yapımı ancak 1836'da bitti. Altında Birinci Dünya Savaşı'ndan kalan Meçhul Asker Anıtmezarı bulunuyor."
     }
   },
   {
@@ -458,6 +558,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Buckingham_Palace"
+    },
+    "tr": {
+      "question": "Bu sarayın kaç odası var?",
+      "alt": "Buckingham Sarayı'nın taş cephesinin bir bölümü; sıra sıra uzun pencereler ve ortadaki kapının yanında kırmızı üniformalı bir muhafız.",
+      "fact": "Buckingham Sarayı, Kraliçe Victoria'nın taşındığı 1837'den beri hükümdarın Londra'daki evi. Odaları arasında 52 ana yatak odası, 92 ofis ve 78 banyo var."
     }
   },
   {
@@ -480,6 +585,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Very_Large_Array"
+    },
+    "tr": {
+      "question": "Bu çanak, bir kenarından diğerine ne kadar geniş?",
+      "alt": "Çelik bir kaide üzerinde gökyüzüne eğilmiş büyük, beyaz bir radyo teleskop çanağı; altında çitli bir çöl düzlüğü ve uzakta dağlar.",
+      "fact": "New Mexico'daki Very Large Array, dizinin şeklini değiştirmek için raylar üzerinde taşınan bu radyo teleskoplardan 27'sini birbirine bağlar. Her biri yaklaşık 209 ton ağırlığında."
     }
   },
   {
@@ -501,6 +611,11 @@
     "answerSource": {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Saturn_V"
+    },
+    "tr": {
+      "question": "Bu roket, tabanından kaçış kulesinin ucuna kadar ne kadar yüksek?",
+      "alt": "Mavi gökyüzü altında, kırmızı çelik bir servis kulesinin yanında fırlatma rampasında duran, siyah işaretli beyaz bir roket.",
+      "fact": "Saturn V, bugüne kadar yörüngeye çıkıp geri dönen en yüksek roket olmaya devam ediyor. Fırlatma için tamamen yakıt dolduğunda yaklaşık 2.900 ton ağırlığındaydı; bunun çoğu ilk iki buçuk dakikada yakılan yakıttı."
     }
   }
 ]

@@ -1,8 +1,9 @@
 import { FEEDBACK } from '../config'
+import type { Locale } from '../core/locale'
 import { safeExternalUrl } from '../core/safeUrl'
 import data from '../data/puzzles.json'
 import { formatNumber } from './number'
-import type { Puzzle } from './types'
+import type { Puzzle, PuzzleText } from './types'
 import { isUnitCode } from './units'
 
 // Puzzle number n is PUZZLES[n - 1]. Append-only after launch: reordering or
@@ -11,6 +12,11 @@ export const PUZZLES = data as Puzzle[]
 
 export function puzzleAt(n: number): Puzzle | undefined {
   return Number.isInteger(n) && n >= 1 ? PUZZLES[n - 1] : undefined
+}
+
+export function localizedText(p: Puzzle, locale: Locale): PuzzleText {
+  if (locale === 'tr' && p.tr) return p.tr
+  return { question: p.question, alt: p.image.alt, fact: p.fact }
 }
 
 const PUZZLE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/
@@ -48,9 +54,16 @@ export function validatePuzzle(p: Puzzle): string[] {
   check(safeExternalUrl(img.sourceUrl) !== null, 'sourceUrl not allowed')
   check(safeExternalUrl(p.answerSource.url) !== null, 'answerSource url not allowed')
 
-  // Nothing visible before the game ends may contain the answer.
-  const secrets = new Set([String(p.answer), formatNumber(p.answer)])
-  for (const text of [p.question, img.alt]) {
+  if (p.tr) {
+    for (const key of ['question', 'alt', 'fact'] as const) {
+      check(p.tr[key].trim().length > 0, `tr.${key} is empty`)
+    }
+  }
+
+  // Nothing visible before the game ends may contain the answer, in any language.
+  const secrets = new Set([String(p.answer), formatNumber(p.answer, 'en'), formatNumber(p.answer, 'tr')])
+  const visible = [p.question, img.alt, ...(p.tr ? [p.tr.question, p.tr.alt] : [])]
+  for (const text of visible) {
     for (const s of secrets) check(!text.includes(s), `answer appears in "${text.slice(0, 40)}…"`)
   }
   return problems

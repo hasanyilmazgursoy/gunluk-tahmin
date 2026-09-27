@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
-import { BAND_LABEL, DIRECTION_ARROW, DIRECTION_LABEL, rowIndex as index } from '../game/copy'
+import { rowIndex as index } from '../game/copy'
 import { deviationOf } from '../game/feedback'
-import { formatDeviation, formatNumber } from '../game/number'
+import { formatNumber } from '../game/number'
 import type { GuessResult } from '../game/types'
 import { UNITS, type UnitCode } from '../game/units'
 import { Gauge } from './Gauge'
 import { CheckIcon } from './icons'
+import { useI18n } from '../i18n/context'
+
+const ARROW = { higher: '↑', lower: '↓' } as const
 
 interface GuessListProps {
   results: readonly GuessResult[]
@@ -20,13 +23,14 @@ interface GuessListProps {
 }
 
 export function GuessList({ results, unit, maxGuesses, activeRow, answer, freshIndex }: GuessListProps) {
+  const { locale, t } = useI18n()
   const symbol = UNITS[unit].symbol
   const blanks = Math.max(0, maxGuesses - results.length - (activeRow ? 1 : 0))
 
   return (
-    <section aria-label="Guesses">
+    <section aria-label={t.guesses}>
       <div className="section-head">
-        <span className="label">Guesses</span>
+        <span className="label">{t.guesses}</span>
         <span className="section-head__rule" />
         <span className="section-head__value">
           {results.length}/{maxGuesses}
@@ -39,20 +43,20 @@ export function GuessList({ results, unit, maxGuesses, activeRow, answer, freshI
             <li key={i} className={i === freshIndex ? 'guess guess--new' : 'guess'}>
               <span className="guess__idx">{index(i)}</span>
               <span className="guess__value">
-                {formatNumber(r.value)}
+                {formatNumber(r.value, locale)}
                 {symbol && <span className="guess__unit">{symbol}</span>}
               </span>
               <span className="guess__verdict">
                 <Gauge band={band} />
-                <span className="guess__words">{BAND_LABEL[band]}</span>
+                <span className="guess__words">{t.band[band]}</span>
                 {answer !== undefined ? (
-                  <span className="guess__dev">{formatDeviation(deviationOf(r.value, answer))}</span>
+                  <span className="guess__dev">{t.deviation(deviationOf(r.value, answer))}</span>
                 ) : direction ? (
                   <span className="guess__dir">
                     <span className="guess__arrow" aria-hidden="true">
-                      {DIRECTION_ARROW[direction]}
+                      {ARROW[direction]}
                     </span>
-                    {DIRECTION_LABEL[direction]}
+                    {t.direction[direction]}
                   </span>
                 ) : (
                   <span className="guess__dir">

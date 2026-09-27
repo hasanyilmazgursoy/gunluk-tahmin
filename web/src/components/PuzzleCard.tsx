@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 import { issueNumber } from '../game/copy'
+import { localizedText } from '../game/puzzles'
 import type { Puzzle } from '../game/types'
-import { UNITS } from '../game/units'
+import { useI18n } from '../i18n/context'
 import { ExternalLink } from './ExternalLink'
 
 interface PuzzleCardProps {
@@ -12,10 +13,12 @@ interface PuzzleCardProps {
 }
 
 export function PuzzleCard({ puzzle, n, revealed }: PuzzleCardProps) {
+  const { locale, t } = useI18n()
   const { image } = puzzle
+  const text = localizedText(puzzle, locale)
   // Set through the CSSOM by React, so the strict CSP (no inline styles) allows it.
   const frame = { '--ar': image.width / image.height } as CSSProperties
-  const unitName = UNITS[puzzle.unit].name
+  const answerIn = t.answerIn(puzzle.unit)
 
   return (
     <>
@@ -26,17 +29,19 @@ export function PuzzleCard({ puzzle, n, revealed }: PuzzleCardProps) {
               src={image.src}
               width={image.width}
               height={image.height}
-              alt={image.alt}
+              alt={text.alt}
               decoding="async"
               fetchPriority="high"
             />
           </div>
         </div>
         <figcaption className="caption">
-          <span className="caption__fig">FIG. {issueNumber(n)}</span>
+          <span className="caption__fig">
+            {t.figure} {issueNumber(n)}
+          </span>
           <span aria-hidden="true">—</span>
           <span>
-            Photo: {revealed && image.authorUrl ? <ExternalLink href={image.authorUrl}>{image.author}</ExternalLink> : image.author}
+            {t.photo}: {revealed && image.authorUrl ? <ExternalLink href={image.authorUrl}>{image.author}</ExternalLink> : image.author}
           </span>
           <span aria-hidden="true">·</span>
           <span>{image.licenseUrl ? <ExternalLink href={image.licenseUrl}>{image.license}</ExternalLink> : image.license}</span>
@@ -44,8 +49,8 @@ export function PuzzleCard({ puzzle, n, revealed }: PuzzleCardProps) {
           <span>{revealed ? <ExternalLink href={image.sourceUrl}>Wikimedia Commons</ExternalLink> : 'Wikimedia Commons'}</span>
         </figcaption>
       </figure>
-      <h1 className="question">{puzzle.question}</h1>
-      {unitName && <span className="label question-unit">Answer in {unitName}</span>}
+      <h1 className="question">{text.question}</h1>
+      {answerIn && <span className="label question-unit">{answerIn}</span>}
     </>
   )
 }

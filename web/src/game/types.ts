@@ -31,6 +31,13 @@ export interface PuzzleImage {
   sourceUrl: string
 }
 
+// Text that differs per language. English lives in question / image.alt / fact.
+export interface PuzzleText {
+  question: string
+  alt: string
+  fact: string
+}
+
 export interface Puzzle {
   // Stable slug, never reused. Becomes the database and analytics key later.
   id: string
@@ -43,6 +50,7 @@ export interface Puzzle {
   image: PuzzleImage
   fact: string
   answerSource: { label: string; url: string }
+  tr?: PuzzleText
 }
 
 // What is persisted per puzzle number. Status is never stored: it is recomputed

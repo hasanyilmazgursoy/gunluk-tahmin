@@ -1,12 +1,12 @@
 import { useId, useMemo } from 'react'
-import { RULER } from '../config'
-import { spokenGuess, spokenRange, spokenValue } from '../game/copy'
+import { MAX_GUESSES, RULER } from '../config'
 import { formatTick } from '../game/number'
 import { type RulerInput, generateTicks, positionOf, rulerModel, rulerReadout } from '../game/ruler'
 import type { UnitCode } from '../game/units'
 import { useElementWidth } from '../hooks/useElementWidth'
 import { useReducedMotion } from '../hooks/useMediaQuery'
 import { useTweenedDomain } from '../hooks/useTweenedDomain'
+import { useI18n } from '../i18n/context'
 
 // Vertical layout of the 76px-high drawing.
 const HEIGHT = 76
@@ -37,6 +37,7 @@ interface RulerProps {
 }
 
 export function Ruler({ input, unit, showFeasible = RULER.showFeasible }: RulerProps) {
+  const { locale, t } = useI18n()
   const model = useMemo(() => rulerModel(input), [input])
   const reduced = useReducedMotion()
   const domain = useTweenedDomain(model.domain, RULER.tweenMs, reduced)
@@ -47,12 +48,13 @@ export function Ruler({ input, unit, showFeasible = RULER.showFeasible }: RulerP
 
   const done = input.phase === 'done'
   const showTape = done || showFeasible
-  const readout = showTape ? rulerReadout(model, unit) : ''
+  const readout = showTape ? t.readout(rulerReadout(model), unit) : ''
+  const tick = (v: number) => formatTick(v, locale)
 
   const spoken =
     input.phase === 'done'
-      ? `Answer ${spokenValue(input.answer, unit)}.`
-      : [...input.results.map((r, i) => spokenGuess(r, i, unit, input.results.length)), spokenRange(model.tape, unit)].join(' ')
+      ? `${readout}.`
+      : [...input.results.map((r, i) => t.spokenGuess(r, i, unit, MAX_GUESSES)), t.spokenRange(model.tape, unit)].join(' ')
 
   let drawing = null
   if (width > 0 && !domain) {
@@ -69,7 +71,7 @@ export function Ruler({ input, unit, showFeasible = RULER.showFeasible }: RulerP
         </g>
         <line className="r-base" x1={0} x2={width} y1={TAPE_BOTTOM + 0.5} y2={TAPE_BOTTOM + 0.5} />
         <text className="r-hint" x={0} y={LABEL_Y}>
-          Each guess narrows the tape.
+          {t.rulerHint}
         </text>
       </>
     )
@@ -78,7 +80,7 @@ export function Ruler({ input, unit, showFeasible = RULER.showFeasible }: RulerP
     const x = (v: number) => positionOf(v, domain, W)
     const vmin = 10 ** domain.x0
     const vmax = 10 ** domain.x1
-    const { labels, mids, minors } = generateTicks(domain, W)
+    const { labels, mids, minors } = generateTicks(domain, W, tick)
     const labelSet = new Set(labels)
     const midSet = new Set(mids)
 
@@ -159,18 +161,18 @@ export function Ruler({ input, unit, showFeasible = RULER.showFeasible }: RulerP
         })}
         {leftOut.length > 0 && (
           <text className="r-edge" x={0} y={FLAG_Y + 8.5}>
-            ‹{leftOut.join(',')}
+            ‹{leftOut.join('·')}
           </text>
         )}
         {rightOut.length > 0 && (
           <text className="r-edge" x={W} y={FLAG_Y + 8.5} textAnchor="end">
-            {rightOut.join(',')}›
+            {rightOut.join('·')}›
           </text>
         )}
 
         {visibleLabels.map((v) => (
           <text key={v} className="r-label" x={x(v)} y={LABEL_Y} textAnchor="middle">
-            {formatTick(v)}
+            {tick(v)}
           </text>
         ))}
       </>
@@ -178,9 +180,9 @@ export function Ruler({ input, unit, showFeasible = RULER.showFeasible }: RulerP
   }
 
   return (
-    <section aria-label="Scale">
+    <section aria-label={t.scale}>
       <div className="section-head">
-        <span className="label">Scale</span>
+        <span className="label">{t.scale}</span>
         <span className="section-head__rule" />
         <span className="section-head__value">{readout}</span>
       </div>

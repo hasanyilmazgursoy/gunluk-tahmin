@@ -286,3 +286,10 @@ Brief incelemesinden sonra verilen kararlar. Bunlar yukarıdaki ilgili maddeleri
   - Empire State pencereleri: binanın tamamını gösteren fotoğraf yok.
   - Pisa: yükseklik tanımı belirsiz.
 - **Görseller:** `tools/fetch_images.py` ile metadata'sız WebP, en fazla 1280 px, 200 KB altı. Oyun sonunda lisans linki ve "resized" notu (CC değişiklik bildirimi).
+
+**Dil: İngilizce + Türkçe, otomatik algılama.**
+- Arkadaş testi Türk arkadaşlarla yapılacağı için eklendi; hedef kitle hâlâ İngilizce/global.
+- **Dil seçimi:** tarayıcı dili Türkçe olana Türkçe, diğerlerine İngilizce açılır. İstatistik penceresinden değiştirilebilir, tercih cihazda saklanır. `?lang=tr|en` ile zorlanabilir.
+- **Paylaşım kartı dilden bağımsız** (emoji, bulmaca numarası, link). Türk ve yabancı oyuncuların kartları karşılaştırılabilir kalır.
+- **Türkçe sayı yazımı:** "1.200" bin iki yüz, "1,5" bir buçuk. Ekler bin/milyon/milyar (bin, mn, mr); tek başına "b" kabul edilmez. Tuş takımında virgül ve bin/mn/mr tuşları. Tarih "5 EKİ PZT", sapma "+%4,2".
+- **İçerik:** her bulmacada `tr` alanı (soru, alt metin, bilgi notu) zorunlu; içerik testi denetliyor. Cevap iki dilde de soru ve alt metinde geçemez.

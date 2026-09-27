@@ -8,6 +8,7 @@ import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { initDevClock } from './core/clock'
+import { LocaleProvider } from './i18n/LocaleProvider'
 
 initDevClock(window.location.search)
 
@@ -23,12 +24,14 @@ const DevPage = import.meta.env.DEV
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {DevPage ? (
-      <Suspense>
-        <DevPage />
-      </Suspense>
-    ) : (
-      <App />
-    )}
+    <LocaleProvider>
+      {DevPage ? (
+        <Suspense>
+          <DevPage />
+        </Suspense>
+      ) : (
+        <App />
+      )}
+    </LocaleProvider>
   </StrictMode>,
 )

@@ -18,6 +18,7 @@ import { PUZZLES, puzzleAt } from './game/puzzles'
 import { isGameRecord, toStatEntries } from './game/record'
 import type { GameRecord } from './game/types'
 import { useInputMode } from './hooks/useInputMode'
+import { useI18n } from './i18n/context'
 
 const STORE_KEY = `${STORAGE_NAMESPACE}:games`
 const numbered = (n: number) => `Nº ${issueNumber(n)}`
@@ -33,6 +34,7 @@ function clearParam() {
 }
 
 export default function App() {
+  const { t } = useI18n()
   const [storageLost, setStorageLost] = useState(false)
   const [store] = useState(() =>
     createRecordStore<GameRecord>({
@@ -141,7 +143,7 @@ export default function App() {
   // Must stay synchronous up to navigator.share to keep the user gesture.
   const share = (text: string) => {
     void shareOrCopy(text).then((outcome) => {
-      if (outcome === 'copied') setToast('Copied to clipboard')
+      if (outcome === 'copied') setToast(t.copied)
       else if (outcome === 'failed') setFallbackText(text)
     })
   }
@@ -156,17 +158,17 @@ export default function App() {
     const notices = (
       <>
         {storageLost || !store.persistent ? (
-          <Notice label="Note">Progress won’t be saved in this browser.</Notice>
+          <Notice label={t.noteLabel}>{t.storageLost}</Notice>
         ) : null}
-        {initial.invalidLink && <Notice label="Note">That puzzle link isn’t valid. Showing today’s puzzle.</Notice>}
+        {initial.invalidLink && <Notice label={t.noteLabel}>{t.invalidLink}</Notice>}
         {newPuzzleOut !== null && (
-          <Notice label="New puzzle" tone="time" actions={[{ label: 'Go', onClick: goToday }]}>
-            {numbered(newPuzzleOut)} is out.
+          <Notice label={t.newPuzzle} tone="time" actions={[{ label: t.go, onClick: goToday }]}>
+            {t.isOut(numbered(newPuzzleOut))}
           </Notice>
         )}
         {view.isArchive && newPuzzleOut === null && (
-          <Notice label="Archive" actions={[{ label: `Play today’s ${numbered(today)}`, onClick: goToday }]}>
-            {numbered(n)} doesn’t count toward your streak.
+          <Notice label={t.archive} actions={[{ label: t.playToday(numbered(today)), onClick: goToday }]}>
+            {t.notCounted(numbered(n))}
           </Notice>
         )}
       </>
@@ -192,30 +194,32 @@ export default function App() {
           <Notice
             label={
               <>
-                Unlocks in <Countdown getMsLeft={() => msUntilPuzzle(view.requested, now())} onElapsed={checkDay} />
+                {t.unlocksIn} <Countdown getMsLeft={() => msUntilPuzzle(view.requested, now())} onElapsed={checkDay} />
               </>
             }
             tone="time"
-            actions={today >= 1 && today <= PUZZLES.length ? [{ label: `Play today’s ${numbered(today)}`, onClick: goToday }] : []}
+            actions={
+              today >= 1 && today <= PUZZLES.length ? [{ label: t.playToday(numbered(today)), onClick: goToday }] : []
+            }
           >
-            {numbered(view.requested)} isn’t out yet.
+            {t.notOutYet(numbered(view.requested))}
           </Notice>
         )}
         {view.kind === 'notLaunched' && (
           <Notice
             label={
               <>
-                Starts in <Countdown getMsLeft={() => msUntilPuzzle(1, now())} onElapsed={checkDay} />
+                {t.startsIn} <Countdown getMsLeft={() => msUntilPuzzle(1, now())} onElapsed={checkDay} />
               </>
             }
             tone="time"
           >
-            The first puzzle goes live at midnight, your time.
+            {t.firstPuzzle}
           </Notice>
         )}
         {view.kind === 'outOfPuzzles' && (
-          <Notice label="That’s all for now" actions={[{ label: 'Statistics', onClick: () => setStatsOpen(true) }]}>
-            New puzzles are on the way.
+          <Notice label={t.allForNow} actions={[{ label: t.statistics, onClick: () => setStatsOpen(true) }]}>
+            {t.moreComing}
           </Notice>
         )}
       </main>
