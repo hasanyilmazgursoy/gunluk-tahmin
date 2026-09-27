@@ -1,6 +1,6 @@
 """Fetch Wikimedia Commons images for puzzles.
 
-Downloads a rendition up to 1280px wide, re-encodes it as WebP with all metadata
+Downloads a rendition whose longer side is at most 1280px, re-encodes it as WebP with all metadata
 removed (EXIF/IPTC/XMP can hold GPS data or a title that gives away the answer),
 and prints the attribution fields to copy into web/src/data/puzzles.json.
 
@@ -27,7 +27,7 @@ from PIL import Image, ImageCms, ImageOps
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "gunluk-tahmin/0.1 (https://github.com/hasanyilmazgursoy/gunluk-tahmin)"
 OUT_DIR = Path(__file__).resolve().parent.parent / "web" / "public" / "images"
-MAX_WIDTH = 1280
+MAX_SIDE = 1280
 MAX_BYTES = 200_000
 # unknown != allowed: anything else is rejected.
 ALLOWED_LICENSE = re.compile(r"^(CC0|Public domain|CC BY(-SA)? \d\.\d)$")
@@ -61,16 +61,20 @@ def to_srgb(img: Image.Image) -> Image.Image:
     return img.convert("RGB")
 
 
-def encode_webp(img: Image.Image) -> bytes:
-    data = b""
-    for quality in (80, 74, 68, 62):
-        buf = io.BytesIO()
-        # No exif/icc_profile/xmp arguments: nothing but pixels is written.
-        img.save(buf, "WEBP", quality=quality, method=6)
-        data = buf.getvalue()
-        if len(data) <= MAX_BYTES:
-            break
-    return data
+def encode_webp(img: Image.Image) -> tuple[bytes, Image.Image]:
+    """Lowers quality first, then size, until the file fits MAX_BYTES."""
+    data, sized = b"", img
+    for scale in (1.0, 0.9, 0.8):
+        if scale < 1:
+            sized = img.resize((round(img.width * scale), round(img.height * scale)), Image.Resampling.LANCZOS)
+        for quality in (80, 74, 68, 62):
+            buf = io.BytesIO()
+            # No exif/icc_profile/xmp arguments: nothing but pixels is written.
+            sized.save(buf, "WEBP", quality=quality, method=6)
+            data = buf.getvalue()
+            if len(data) <= MAX_BYTES:
+                return data, sized
+    return data, sized
 
 
 def fetch(entry: dict[str, str]) -> dict:
@@ -80,7 +84,7 @@ def fetch(entry: dict[str, str]) -> dict:
             "prop": "imageinfo",
             "titles": entry["file"],
             "iiprop": "url|size|extmetadata",
-            "iiurlwidth": MAX_WIDTH,
+            "iiurlwidth": MAX_SIDE,
         }
     )
     page = data["query"]["pages"][0]
@@ -94,14 +98,15 @@ def fetch(entry: dict[str, str]) -> dict:
         raise SystemExit(f"{entry['file']}: license not allowed: {license_name!r}")
 
     # Commons upscales thumbnails of small originals; use the original instead.
-    url = info["url"] if info["width"] <= MAX_WIDTH else info["thumburl"]
+    url = info["url"] if info["width"] <= MAX_SIDE else info["thumburl"]
     img = Image.open(io.BytesIO(get(url)))
     img = ImageOps.exif_transpose(img)  # apply rotation before metadata is dropped
     img = to_srgb(img)
-    if img.width > MAX_WIDTH:
-        img = img.resize((MAX_WIDTH, round(img.height * MAX_WIDTH / img.width)), Image.Resampling.LANCZOS)
+    scale = MAX_SIDE / max(img.width, img.height)
+    if scale < 1:
+        img = img.resize((round(img.width * scale), round(img.height * scale)), Image.Resampling.LANCZOS)
 
-    webp = encode_webp(img)
+    webp, img = encode_webp(img)
     out = OUT_DIR / f"{entry['out']}.webp"
     out.write_bytes(webp)
     if len(webp) > MAX_BYTES:
@@ -115,7 +120,8 @@ def fetch(entry: dict[str, str]) -> dict:
             "height": img.height,
             "author": meta_text(meta, "Artist"),
             "license": license_name,
-            "licenseUrl": meta_text(meta, "LicenseUrl") or None,
+            # Links must be https to pass the app's URL allowlist.
+            "licenseUrl": meta_text(meta, "LicenseUrl").replace("http://", "https://", 1) or None,
             "sourceUrl": info["descriptionurl"],
         },
         "bytes": len(webp),

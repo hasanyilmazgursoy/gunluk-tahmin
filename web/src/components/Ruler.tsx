@@ -142,11 +142,21 @@ export function Ruler({ input, unit, showFeasible = RULER.showFeasible }: RulerP
         {inside.map((f) => (
           <rect key={f.i} className="r-flag" data-band={f.band} x={crisp(f.X) - 4.5} y={FLAG_Y + 0.5} width={FLAG} height={FLAG} />
         ))}
-        {numbered.map((f) => (
-          <text key={f.i} className="r-flag-num" x={f.X + 8} y={FLAG_Y + 8.5}>
-            {f.i + 1}
-          </text>
-        ))}
+        {numbered.map((f) => {
+          // Keep the number clear of the answer line when it sits just to the right.
+          const flipLeft = answerX !== null && answerX > f.X && answerX - f.X < 16
+          return (
+            <text
+              key={f.i}
+              className="r-flag-num"
+              x={flipLeft ? f.X - 8 : f.X + 8}
+              y={FLAG_Y + 8.5}
+              textAnchor={flipLeft ? 'end' : 'start'}
+            >
+              {f.i + 1}
+            </text>
+          )
+        })}
         {leftOut.length > 0 && (
           <text className="r-edge" x={0} y={FLAG_Y + 8.5}>
             ‹{leftOut.join(',')}

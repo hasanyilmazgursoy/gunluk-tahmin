@@ -271,3 +271,18 @@ Brief incelemesinden sonra verilen kararlar. Bunlar yukarıdaki ilgili maddeleri
 - `/v1/events` şema doğrulamalı, boyut sınırlı, rate-limitli. IP saklanmaz; günlük değişen salt ile hash tutulur.
 - Paylaşım linki her zaman `SITE_URL`'den kurulur; uygulama içinde `location.origin` `capacitor://localhost` olur.
 - `resolveRequest` parametre alır; depolama, paylaşım, haptik ve dış linkler küçük sürücü arayüzlerinin arkasında. Capacitor eklentileri bu arayüzlere takılacak.
+
+**İçerik (Aşama 1).**
+- **Sayı:** 23 bulmaca. İlk 15'i arkadaş testinin ilk iki haftası, 8'i yedek; test 23 gün sürebilir.
+- **Seçim kuralları:**
+  - Fotoğrafta ölçek ipucu olmalı: insan, araç, ağaç.
+  - Sayı ezberde olmamalı. Eyfel, Everest ve Burj gibi konular elendi.
+  - Cevap Wikipedia ya da Wikidata'da tek bir değer olmalı. Soruda tanım kesin olmalı ("kanat ucundan kanat ucuna", "tepe platformu dahil").
+- **Soru tipleri:** yükseklik ve uzunluk (çoğunluk), kütle (kg ve t) ve sayma.
+- **%10 tolerans verilenler:** sadece doğası gereği tahmini olan iki değer (Terracotta askerleri, crawler).
+- **Elenenler ve nedenleri:**
+  - Niagara: kaynaklar 51–57 m arasında çelişiyor.
+  - BelAZ kamyonu: lisansı uygun fotoğraf yok.
+  - Empire State pencereleri: binanın tamamını gösteren fotoğraf yok.
+  - Pisa: yükseklik tanımı belirsiz.
+- **Görseller:** `tools/fetch_images.py` ile metadata'sız WebP, en fazla 1280 px, 200 KB altı. Oyun sonunda lisans linki ve "resized" notu (CC değişiklik bildirimi).

@@ -295,8 +295,13 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
             ))}
             <p className="sources">
               Source: <ExternalLink href={puzzle.answerSource.url}>{puzzle.answerSource.label}</ExternalLink>
-              {' · '}Photo: {puzzle.image.author}, {puzzle.image.license} (
-              <ExternalLink href={puzzle.image.sourceUrl}>Commons</ExternalLink>)
+              {' · '}Photo: {puzzle.image.author},{' '}
+              {puzzle.image.licenseUrl ? (
+                <ExternalLink href={puzzle.image.licenseUrl}>{puzzle.image.license}</ExternalLink>
+              ) : (
+                puzzle.image.license
+              )}{' '}
+              (<ExternalLink href={puzzle.image.sourceUrl}>Commons</ExternalLink>, resized)
             </p>
           </section>
         )}

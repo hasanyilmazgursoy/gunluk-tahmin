@@ -1,39 +1,223 @@
 [
   {
-    "id": "vab-height",
-    "question": "How tall is this building, from the ground to the roof?",
+    "id": "leshan-buddha-height",
+    "question": "How tall is this seated stone figure, from its feet to the top of its head?",
     "unit": "m",
-    "answer": 160,
-    "shareEmoji": "🏢",
+    "answer": 71,
+    "shareEmoji": "🧘",
     "image": {
       "src": "/images/p01.webp",
-      "width": 1280,
-      "height": 851,
-      "alt": "A huge windowless box-shaped building with a flag painted on its side, seen from a helicopter at dusk, with a low office block and roads in front.",
-      "author": "NASA",
-      "license": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:VAB_exterior_and_LCC.jpg"
+      "width": 935,
+      "height": 1280,
+      "alt": "A giant seated figure carved into a sandstone cliff, with a line of tourists on a walkway at its feet.",
+      "author": "Jan Kranendonk",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tourists_at_the_giant_Buddha_of_Leshan.jpg"
     },
-    "fact": "The Vehicle Assembly Building at Kennedy Space Center was built to stack Saturn V rockets upright. Its four high bay doors are the largest in the world, and on humid days clouds can form under the roof.",
-    "answerSource": { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Vehicle_Assembly_Building" }
+    "fact": "The Leshan Giant Buddha was carved into a cliff where three rivers meet in Sichuan, China, between 713 and 803. It is the largest and tallest stone Buddha statue in the world.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leshan_Giant_Buddha"
+    }
   },
   {
-    "id": "saturn-v-height",
-    "question": "How tall is this rocket, from its base to the tip of the escape tower?",
+    "id": "an-225-wingspan",
+    "question": "How wide is this aircraft, from wingtip to wingtip?",
     "unit": "m",
-    "answer": 110.6,
-    "shareEmoji": "🚀",
+    "answer": 88.4,
+    "shareEmoji": "✈️",
     "image": {
       "src": "/images/p02.webp",
-      "width": 985,
-      "height": 1259,
-      "alt": "A white rocket with black markings stands on a launch pad next to a red steel service tower under a blue sky.",
-      "author": "NASA",
-      "license": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apollo_14_Saturn_V_on_Launch_Pad_39A.jpg"
+      "width": 1280,
+      "height": 853,
+      "alt": "A huge six-engined cargo plane taxiing behind a ground marshal in an orange vest who signals with raised arms.",
+      "author": "Dylan Agbagni",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antonov_An-225_Mriya_with_Ground_Services.jpg"
     },
-    "fact": "The Saturn V remains the tallest rocket ever flown to orbit and back. Fully fuelled for launch it weighed about 2,900 tonnes, most of it propellant burned in the first two and a half minutes.",
-    "answerSource": { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Saturn_V" }
+    "fact": "The Antonov An-225 Mriya was the heaviest aircraft ever built, able to take off at 640 tonnes, and the only one of its kind to fly. It was destroyed at Hostomel Airport near Kyiv in February 2022.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Antonov_An-225_Mriya"
+    }
+  },
+  {
+    "id": "terracotta-army-count",
+    "question": "About how many clay soldiers are buried in this army's three pits?",
+    "unit": "count",
+    "answer": 8000,
+    "tolerance": 0.1,
+    "shareEmoji": "🏺",
+    "image": {
+      "src": "/images/p03.webp",
+      "width": 1280,
+      "height": 848,
+      "alt": "Long earthen trenches in a vast hall, filled with rows of life-size clay soldiers, with visitors watching from a walkway around the edge.",
+      "author": "shankar s.",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_sheer_scale_of_it_was_nothing_like_what_I_had_expected_(35519050182).jpg"
+    },
+    "fact": "The figures were buried with China's first emperor, Qin Shi Huang, around 210 BC, and were found by farmers digging a well in 1974. The pits also hold an estimated 130 chariots with 520 horses.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+    }
+  },
+  {
+    "id": "skogafoss-height",
+    "question": "How tall is this waterfall, from its top edge to the river below?",
+    "unit": "m",
+    "answer": 60,
+    "shareEmoji": "🌊",
+    "image": {
+      "src": "/images/p04.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "A broad waterfall pouring off a green cliff, with dozens of visitors standing on the gravel riverbed in front of it.",
+      "author": "sikeri",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_waterfall,_Iceland_(37925864011).jpg"
+    },
+    "fact": "Skógafoss in southern Iceland is 25 metres wide and throws up so much spray that rainbows often form on sunny days. The cliff was once the coastline; the sea has since retreated about 5 km.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Skógafoss"
+    }
+  },
+  {
+    "id": "sue-trex-length",
+    "question": "How long is this skeleton, from the tip of the snout to the end of the tail?",
+    "unit": "m",
+    "answer": 12.5,
+    "shareEmoji": "🦖",
+    "image": {
+      "src": "/images/p05.webp",
+      "width": 1280,
+      "height": 960,
+      "alt": "A towering dinosaur skeleton mounted in a grand museum hall with columns, as visitors walk past behind a railing.",
+      "author": "daryl_mitchell",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sue_the_T-Rex_(32372616081).jpg"
+    },
+    "fact": "Sue is one of the largest and most complete Tyrannosaurus rex skeletons ever found, discovered in South Dakota in 1990. Estimates of its length range from 12.3 to 12.8 metres.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sue_(dinosaur)"
+    }
+  },
+  {
+    "id": "liberty-bell-mass",
+    "question": "How much does this bell weigh?",
+    "unit": "kg",
+    "answer": 940,
+    "shareEmoji": "🔔",
+    "image": {
+      "src": "/images/p06.webp",
+      "width": 1280,
+      "height": 960,
+      "alt": "A large cracked bronze bell hanging from a wooden yoke inside a glass hall, surrounded by visitors behind a low barrier.",
+      "author": "National Park Service",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Independence_National_Historical_Park_Liberty_Bell_0265.jpg"
+    },
+    "fact": "The Liberty Bell was cast in London in 1752 and cracked the first time it was rung in Philadelphia. The famous wide crack seen today appeared in the early 19th century.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liberty_Bell"
+    }
+  },
+  {
+    "id": "trevi-fountain-height",
+    "question": "How tall is this fountain, from the pool to the top of its facade?",
+    "unit": "m",
+    "answer": 26.3,
+    "shareEmoji": "⛲",
+    "image": {
+      "src": "/images/p07.webp",
+      "width": 1152,
+      "height": 765,
+      "alt": "The Trevi Fountain in Rome: a palace facade with statues above a rocky cascade and a turquoise pool crowded with visitors.",
+      "author": "Diliff",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain,_Rome,_Italy_2_-_May_2007.jpg"
+    },
+    "fact": "Completed in 1762, the Trevi Fountain is the largest Baroque fountain in the world. An estimated €3,000 in coins is thrown into it every day and given to charity.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trevi_Fountain"
+    }
+  },
+  {
+    "id": "el-castillo-steps",
+    "question": "How many steps does this pyramid have in total, counting all four staircases and the platform on top as one step?",
+    "unit": "count",
+    "answer": 365,
+    "shareEmoji": "🔺",
+    "image": {
+      "src": "/images/p08.webp",
+      "width": 1280,
+      "height": 793,
+      "alt": "A stepped stone pyramid with a small temple on top and staircases up its sides, with groups of visitors on the lawn in front.",
+      "author": "Fcb981",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Castillo_Stitch_2008_Edit_2.jpg"
+    },
+    "fact": "The Temple of Kukulcan at Chichén Itzá was built by the Maya between the 8th and 12th centuries. Each side has about 91 steps; with the top platform, the total matches the days of the year.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza"
+    }
+  },
+  {
+    "id": "queen-mary-2-length",
+    "question": "How long is this ship, from bow to stern?",
+    "unit": "m",
+    "answer": 345,
+    "shareEmoji": "🚢",
+    "image": {
+      "src": "/images/p09.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "A black-and-white ocean liner with a red funnel sits in a dry dock among harbour cranes, seen across a river from a promenade with people.",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hamburg,_Hafen,_Kreuzfahrtschiff_-Queen_Mary_2-_im_Dock_--_2016_--_3065.jpg"
+    },
+    "fact": "When Queen Mary 2 entered service in 2004 it was the longest passenger ship ever built. It still makes regular transatlantic crossings between Southampton and New York.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Queen_Mary_2"
+    }
+  },
+  {
+    "id": "kelpies-height",
+    "question": "How tall is each of these horse heads?",
+    "unit": "m",
+    "answer": 30,
+    "shareEmoji": "🐴",
+    "image": {
+      "src": "/images/p10.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "Two giant steel horse-head sculptures rising above a canal-side park, with people walking at their base.",
+      "author": "Steven Straiton",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Kelpies_at_The_Helix_in_Falkirk,_Scotland,_June_2014.jpg"
+    },
+    "fact": "The Kelpies near Falkirk, Scotland, were completed in 2013, and each head weighs about 300 tonnes. They are named after shape-shifting water spirits from Scottish folklore.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Kelpies"
+    }
   },
   {
     "id": "crawler-mass",
@@ -43,15 +227,280 @@
     "tolerance": 0.1,
     "shareEmoji": "🚜",
     "image": {
-      "src": "/images/p03.webp",
+      "src": "/images/p11.webp",
       "width": 1280,
       "height": 853,
-      "alt": "A flat grey tracked vehicle carrying a large steel platform moves along a gravel road, with trees and a clear sky behind it.",
+      "alt": "A flat grey tracked vehicle carrying a large steel platform on a gravel road, with a person walking beside its tracks.",
       "author": "NASA/KSC",
       "license": "Public domain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:NASA_Crawler_Transporter_2_on_the_crawlerway.jpg"
     },
     "fact": "NASA's two crawler-transporters carry rockets from the assembly building to the launch pad at about 1.6 km/h. Each of their eight tracks has 57 shoes, and every shoe weighs about a tonne.",
-    "answerSource": { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Crawler-transporter" }
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crawler-transporter"
+    }
+  },
+  {
+    "id": "taj-mahal-height",
+    "question": "How tall is this building, from the ground to the tip of its main dome?",
+    "unit": "m",
+    "answer": 73,
+    "shareEmoji": "🕌",
+    "image": {
+      "src": "/images/p12.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "The Taj Mahal: a white marble mausoleum with a large dome and four minarets, behind a long pool lined with cypress trees and visitors.",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India,_2009-12-03,_DD_0011.jpg"
+    },
+    "fact": "The Taj Mahal was commissioned in 1631 by the Mughal emperor Shah Jahan as a tomb for his wife Mumtaz Mahal. Some 20,000 artisans worked on the complex.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Taj_Mahal"
+    }
+  },
+  {
+    "id": "ever-given-containers",
+    "question": "How many standard 20-foot shipping containers can this ship carry?",
+    "unit": "count",
+    "answer": 20124,
+    "shareEmoji": "📦",
+    "image": {
+      "src": "/images/p13.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "A giant container ship stacked high with colourful containers sails past harbour cranes.",
+      "author": "S.J. de Waard",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IMO_9811000_EVER_GIVEN_(11).JPG"
+    },
+    "fact": "Ever Given is one of the largest container ships in the world, about 400 metres long. In March 2021 it ran aground in the Suez Canal and blocked it for six days.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ever_Given"
+    }
+  },
+  {
+    "id": "mount-rushmore-faces",
+    "question": "How tall is each president's face, from chin to the top of the head?",
+    "unit": "m",
+    "answer": 18,
+    "shareEmoji": "🪨",
+    "image": {
+      "src": "/images/p14.webp",
+      "width": 1152,
+      "height": 864,
+      "alt": "Mount Rushmore: four presidents' faces carved into a granite cliff above a slope of broken rock and pine trees.",
+      "author": "Vik Varma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Rushmore_from_the_Grand_View_Terrace.jpg"
+    },
+    "fact": "Some 400 workers carved Mount Rushmore between 1927 and 1941, blasting away about 410,000 tonnes of rock. Most of the carving was done with dynamite.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mount_Rushmore"
+    }
+  },
+  {
+    "id": "millau-viaduct-height",
+    "question": "How tall is this bridge at its highest point, from the ground to the top of its tallest mast?",
+    "unit": "m",
+    "answer": 343,
+    "shareEmoji": "🌉",
+    "image": {
+      "src": "/images/p15.webp",
+      "width": 1280,
+      "height": 852,
+      "alt": "A long cable-stayed bridge with seven white masts spans a wide green valley, high above a village with red-tiled roofs.",
+      "author": "Stefan Krause",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creissels_et_Viaduct_de_Millau.jpg"
+    },
+    "fact": "The Millau Viaduct in southern France opened in 2004 and carries a motorway 2.46 km across the Tarn valley. For two decades it was the tallest bridge in the world.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Millau_Viaduct"
+    }
+  },
+  {
+    "id": "colosseum-height",
+    "question": "How tall is the outer wall of this amphitheatre at its highest point?",
+    "unit": "m",
+    "answer": 48,
+    "shareEmoji": "🏟️",
+    "image": {
+      "src": "/images/p16.webp",
+      "width": 1280,
+      "height": 682,
+      "alt": "The Colosseum in Rome under a dramatic sky, its broken outer wall of stacked arches towering over crowds of tourists.",
+      "author": "Sam valadi",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colosseum_-_Rome_-_Italy_(16800139540).jpg"
+    },
+    "fact": "Completed in AD 80, the Colosseum could hold an estimated 50,000 to 80,000 spectators. It is the largest ancient amphitheatre ever built.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Colosseum"
+    }
+  },
+  {
+    "id": "tsar-bell-mass",
+    "question": "How much does this bell weigh, not counting the broken-off piece?",
+    "unit": "t",
+    "answer": 202,
+    "shareEmoji": "🔔",
+    "image": {
+      "src": "/images/p17.webp",
+      "width": 1178,
+      "height": 1280,
+      "alt": "A giant bronze bell on a stone pedestal with a huge broken-off piece resting beside it; two people stand at its base.",
+      "author": "Ludvig14",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MoscowKremlin_TsarBell.jpg"
+    },
+    "fact": "The Tsar Bell in the Moscow Kremlin is the largest bell in the world. It cracked during a fire in 1737 before it was ever rung, and a slab of about 11.5 tonnes broke off.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tsar_Bell"
+    }
+  },
+  {
+    "id": "hallgrimskirkja-height",
+    "question": "How tall is this church, from the ground to the top of its tower?",
+    "unit": "m",
+    "answer": 74.5,
+    "shareEmoji": "⛪",
+    "image": {
+      "src": "/images/p18.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "A tall concrete church with a stepped, organ-pipe-like front and a statue on a plinth before it, with people crossing the square on a grey day.",
+      "author": "Hyppolyte de Saint-Rambert",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hallgr%C3%ADmskirkja_Reykjav%C3%ADk_Iceland_HDSR_2019_10_20_9999_546.jpg"
+    },
+    "fact": "Hallgrímskirkja in Reykjavík took 41 years to build, from 1945 to 1986. Its stepped shape was inspired by the basalt columns that form when lava cools.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hallgrímskirkja"
+    }
+  },
+  {
+    "id": "vab-height",
+    "question": "How tall is this building, from the ground to the roof?",
+    "unit": "m",
+    "answer": 160,
+    "shareEmoji": "🏢",
+    "image": {
+      "src": "/images/p19.webp",
+      "width": 1280,
+      "height": 851,
+      "alt": "A huge windowless box-shaped building with a flag painted on its side, seen from a helicopter at dusk, with car parks and roads in front.",
+      "author": "NASA",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:VAB_exterior_and_LCC.jpg"
+    },
+    "fact": "The Vehicle Assembly Building at Kennedy Space Center was built to stack Saturn V rockets upright. Its four high bay doors are the largest in the world, and on humid days clouds can form under the roof.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vehicle_Assembly_Building"
+    }
+  },
+  {
+    "id": "arc-de-triomphe-height",
+    "question": "How tall is this arch?",
+    "unit": "m",
+    "answer": 50,
+    "shareEmoji": "🏛️",
+    "image": {
+      "src": "/images/p20.webp",
+      "width": 1280,
+      "height": 1207,
+      "alt": "The Arc de Triomphe in Paris against a blue sky, with cars driving around its base.",
+      "author": "Alvesgaspar",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_de_l%27%C3%89toile_in_July_2011.jpg"
+    },
+    "fact": "Napoleon ordered the arch in 1806 to honour his armies, but it was not finished until 1836. Beneath it lies the Tomb of the Unknown Soldier from the First World War.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arc_de_Triomphe"
+    }
+  },
+  {
+    "id": "buckingham-palace-rooms",
+    "question": "How many rooms does this palace have?",
+    "unit": "count",
+    "answer": 775,
+    "shareEmoji": "👑",
+    "image": {
+      "src": "/images/p21.webp",
+      "width": 1280,
+      "height": 870,
+      "alt": "Part of the stone facade of Buckingham Palace, with rows of tall windows and a guard in a red tunic beside the central doorway.",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palacio_de_Buckingham,_Londres,_Inglaterra,_2014-08-11,_DD_192.JPG"
+    },
+    "fact": "Buckingham Palace has been the monarch's London home since 1837, when Queen Victoria moved in. Its rooms include 52 principal bedrooms, 92 offices and 78 bathrooms.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Buckingham_Palace"
+    }
+  },
+  {
+    "id": "vla-dish-diameter",
+    "question": "How wide is this dish, from rim to rim?",
+    "unit": "m",
+    "answer": 25,
+    "shareEmoji": "📡",
+    "image": {
+      "src": "/images/p22.webp",
+      "width": 960,
+      "height": 1280,
+      "alt": "A large white radio telescope dish tilted towards the sky on a steel mount, above a desert plain with a fence and distant mountains.",
+      "author": "Cap'n Refsmmat",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Very_large_array_antenna.jpg"
+    },
+    "fact": "The Very Large Array in New Mexico links 27 of these radio telescopes, which are moved along railway tracks to change the shape of the array. Each one weighs about 209 tonnes.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Very_Large_Array"
+    }
+  },
+  {
+    "id": "saturn-v-height",
+    "question": "How tall is this rocket, from its base to the tip of the escape tower?",
+    "unit": "m",
+    "answer": 110.6,
+    "shareEmoji": "🚀",
+    "image": {
+      "src": "/images/p23.webp",
+      "width": 985,
+      "height": 1259,
+      "alt": "A white rocket with black markings stands on a launch pad next to a red steel service tower under a blue sky.",
+      "author": "NASA",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apollo_14_Saturn_V_on_Launch_Pad_39A.jpg"
+    },
+    "fact": "The Saturn V remains the tallest rocket ever flown to orbit and back. Fully fuelled for launch it weighed about 2,900 tonnes, most of it propellant burned in the first two and a half minutes.",
+    "answerSource": {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saturn_V"
+    }
   }
 ]
