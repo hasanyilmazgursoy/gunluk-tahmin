@@ -11,15 +11,21 @@ import { initDevClock } from './core/clock'
 
 initDevClock(window.location.search)
 
-// Compiled out of production builds together with its chunk.
-const Specimen = import.meta.env.DEV ? lazy(() => import('./dev/Specimen')) : null
-const showSpecimen = Specimen !== null && new URLSearchParams(window.location.search).has('specimen')
+// Development-only pages, compiled out of production builds with their chunks.
+const params = new URLSearchParams(window.location.search)
+const DevPage = import.meta.env.DEV
+  ? params.has('specimen')
+    ? lazy(() => import('./dev/Specimen'))
+    : params.has('og')
+      ? lazy(() => import('./dev/OgCard'))
+      : null
+  : null
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {showSpecimen && Specimen ? (
+    {DevPage ? (
       <Suspense>
-        <Specimen />
+        <DevPage />
       </Suspense>
     ) : (
       <App />
