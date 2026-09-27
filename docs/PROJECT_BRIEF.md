@@ -234,3 +234,40 @@ Brief incelemesinden sonra verilen kararlar. Bunlar yukarıdaki ilgili maddeleri
 **İsim:** "Guessle" alınmış (guessle.io). Geçici kod adı kullanılıyor, isim sonra.
 
 **Rakipler (brief'teki "neredeyse rakipsiz" iddiası düzeltmesi):** Magnitudle, Estimatle, Amountle, Size It Up ve günlük higher/lower oyunları var. Hepsi küçük. Fark mekanikte olmalı: bilgi taşıyan fotoğraf (ölçek referansı) ve 5 denemeli bant geri bildirimi.
+
+**Arayüz: "Ölçüm defteri".**
+- Görsel dil:
+  - Kâğıt beyazı, mürekkep ve şerit metre sarısı.
+  - IBM Plex Sans ve Plex Mono, kendi sunucumuzda barındırılıyor. Her sayı Mono ve eş genişlikte.
+  - İnce çizgiler ve cetvel çentikleri. Gölge yok, gradient yok, radius en fazla 2px.
+  - Karanlık mod sıcak siyah.
+- Kullanıcı arayüzün "yapay zeka yapmış gibi" durmamasını istiyor, bu yüzden her arayüz kilometre taşı anti-AI kontrol listesiyle gözden geçiriliyor.
+- Mobilde sistem klavyesi yerine özel sayı tuş takımı var: `1–9 . 0 ⌫`, `k/mn/bn` ekleri ve GUESS. Tuşlar her bulmacada aynı, yoksa cevabın büyüklüğünü ele verirdi.
+
+**Logaritmik cetvel (imza öğesi).**
+- Her tahmin cetvelde işaretlenir. Cevabın olabileceği aralık sarı bir bantla gösterilir ve her tahminde daralır.
+- Oyun sürerken cetvel hesabı cevabı hiç görmez; bu, tiple zorlanıyor.
+- **Ölçülen yan etki:** Bant, en iyi stratejiyi (aralığı kesiştir, log ölçekte ortadan böl) herkese veriyor. İlk tahmini cevabın 10 katı içinde olan oyuncu %5 toleransla %100 kazanıyor. Bilgi farkı kazanıp kaybetmede değil, tahmin sayısında görünüyor: ilk tahmin 2 kat içindeyse ~2.8, 100 kat içindeyse ~3.9 tahmin.
+- **Karar:**
+  - Bant açık çıkıyor. `RULER.showFeasible` ile kapatılabilir.
+  - Arkadaş testinde bulmacalar genelinde medyan ≤3 tahmin çıkarsa tolerans %3'e iner.
+  - Tahmin hakkı 4'e düşürülmez: paylaşım kartındaki "yolculuk" kısalır, bilgisi zayıf oyuncu cezalanır.
+
+**Güvenlik ve gizlilik (Aşama 1, statik).**
+- Sıkı CSP: `default-src 'none'`, script, stil, görsel ve font sadece `'self'`. Inline kod ve `data:` URI yok.
+- Sıfır üçüncü taraf isteği, cookie yok.
+- `?p` katı regex'le doğrulanıyor. Dış linkler https ve host allowlist'iyle kontrol ediliyor.
+- localStorage güvenilmeyen veri: kayıt kayıt doğrulanıyor, oyun durumu tahminlerden yeniden hesaplanıyor.
+- Görsellerin EXIF/IPTC metadata'sı siliniyor (konum ve cevap sızabilir), dosya adları nötr.
+- Hosting Cloudflare Pages, çünkü GitHub Pages `_headers` dosyasını okumuyor.
+
+**Kabul edilen riskler (arkadaş testi için bilinçli). Aşama 2'deki backend kapatacak.**
+1. Gelecek bulmacaların cevapları JS bundle'ında. DevTools'la okunabilir.
+2. Gelecek bulmaca engeli (`?p`) sadece istemci tarafında.
+3. İstatistikler cihazda ve düzenlenebilir. Liderlik tablosu olmadığı için etkisi yok.
+
+**Aşama 2 backend ve Aşama 3 mobil için şimdiden uyulan kurallar.**
+- `GET /v1/puzzles/{n}`, n'nin günü dünyada en erken saat diliminde (UTC+14) başlamadıysa 404 döner.
+- `/v1/events` şema doğrulamalı, boyut sınırlı, rate-limitli. IP saklanmaz; günlük değişen salt ile hash tutulur.
+- Paylaşım linki her zaman `SITE_URL`'den kurulur; uygulama içinde `location.origin` `capacitor://localhost` olur.
+- `resolveRequest` parametre alır; depolama, paylaşım, haptik ve dış linkler küçük sürücü arayüzlerinin arkasında. Capacitor eklentileri bu arayüzlere takılacak.
