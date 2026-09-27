@@ -85,6 +85,7 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
   const reject = (message: string) => {
     setError(message)
     setNudges((c) => c + 1)
+    setAnnouncement(`${message.charAt(0).toUpperCase()}${message.slice(1)}.`)
     haptic('error')
   }
 
@@ -155,6 +156,8 @@ export function Game({ n, puzzle, record, onRecord, inputMode, notices, onOpenSt
     else if (k === 'm' || k === 'M') key({ type: 'suffix', suffix: 'mn' })
     else if (k === 'b' || k === 'B') key({ type: 'suffix', suffix: 'bn' })
     else if (k === 'Enter') {
+      // A focused button or link keeps its own Enter (e.g. the stats button).
+      if (target?.closest('button, a')) return
       e.preventDefault()
       submit()
     } else return

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
 // Reads the "/*" block of public/_headers so `vite preview` serves the same
 // security headers as production (one source of truth for the CSP).
@@ -22,13 +22,23 @@ function productionHeaders(): Record<string, string> {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  build: {
-    // Never inline assets as data: URIs; the CSP only allows same-origin files.
-    assetsInlineLimit: 0,
-  },
-  preview: {
-    headers: productionHeaders(),
-  },
+export default defineConfig(({ command, mode }) => {
+  // On a build host, a missing or local site URL would ship broken share links
+  // and link previews, so the deploy fails loudly instead.
+  const siteUrl = loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? ''
+  const onBuildHost = Boolean(process.env.CI || process.env.CF_PAGES || process.env.NETLIFY)
+  if (command === 'build' && onBuildHost && !/^https:\/\/(?!localhost|127\.)/.test(siteUrl)) {
+    throw new Error(`VITE_SITE_URL must be the public https URL on the build host (got "${siteUrl}").`)
+  }
+
+  return {
+    plugins: [react()],
+    build: {
+      // Never inline assets as data: URIs; the CSP only allows same-origin files.
+      assetsInlineLimit: 0,
+    },
+    preview: {
+      headers: productionHeaders(),
+    },
+  }
 })
