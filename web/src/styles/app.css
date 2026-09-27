@@ -51,6 +51,7 @@ ul {
 button {
   font: inherit;
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -455,6 +456,8 @@ a {
 
 .guess--active {
   border-bottom: var(--strong-rule);
+  /* Clear the sticky keypad when scrolled into view. */
+  scroll-margin-bottom: 280px;
 }
 
 .guess__entry {
@@ -890,6 +893,7 @@ a {
 }
 
 .stat__num {
+  order: -1;
   font: 500 2rem/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -928,6 +932,18 @@ a {
   border-top: var(--hairline);
   color: var(--ink-3);
   font: var(--t-caption);
+}
+
+.share-text {
+  display: block;
+  width: 100%;
+  padding: var(--s3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-sunk);
+  color: var(--ink);
+  font: 400 0.9375rem/1.5 var(--font-mono);
+  resize: none;
 }
 
 /* ---------- Toast ---------- */

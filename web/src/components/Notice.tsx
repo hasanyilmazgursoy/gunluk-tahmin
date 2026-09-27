@@ -7,7 +7,7 @@ interface NoticeAction {
 }
 
 interface NoticeProps {
-  label: string
+  label: ReactNode
   // "time" marks countdown-type notices with the tape-yellow edge.
   tone?: 'time'
   children?: ReactNode
